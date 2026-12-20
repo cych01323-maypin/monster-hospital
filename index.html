@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>怪物醫院｜感染科：抗生素之戰</title>
+<meta name="claude:search" content="像素風回合制打怪 RPG 學習遊戲，玩家在怪物醫院的感染科用抗生素對抗細菌怪物，最後挑戰敗血症魔王。玩家要依革蘭氏染色、檢體與腎功能選藥與劑量，送培養後降階，並管理抗藥性壓力。深藍底色手機直式版面，類似寶可夢式回合戰鬥的醫學教育遊戲。">
+<style>
+:root{--bg:#0b1a2e;--panel:#071222;--panel2:#12335a;--line:#e8eef5;--gold:#f5d27a;--gold2:#ffb347;--txt:#eef3fa;--sub:#8fa7c4;--red:#ef5b5b;--cyan:#4fd6e6;--purple:#a77bf3;--green:#6fd08c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.topbtn{position:fixed;top:10px;z-index:30;background:var(--panel);color:var(--sub);border:2px solid #4a6585;border-radius:6px;padding:6px 10px;font-size:14px}
+#btnSound{right:10px}#btnHome{left:10px}
+.side{position:fixed;left:24px;top:50%;transform:translateY(-50%);width:250px;background:var(--panel);border:3px solid var(--line);border-radius:12px;padding:18px;text-align:center;display:none}
+.side h3{color:var(--gold);margin:0 0 12px;font-size:18px}.side p{color:var(--sub);font-size:13px;line-height:1.7;margin:10px 0 0}
+#qr{background:#fff;padding:10px;border-radius:6px;display:inline-block;min-height:60px;color:#333;font-size:12px}
+@media(min-width:900px){.side{display:block}}
+.wrap{max-width:480px;margin:0 auto;padding:56px 12px 24px;min-height:100vh}
+.frame{border:3px solid #1d3d63;border-radius:18px;padding:12px;background:#0a1830}
+.screen{display:none}.screen.on{display:block}
+.box{background:var(--panel);border:3px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.box .who{color:var(--gold);font-weight:700;margin-bottom:4px}
+.big{display:block;width:100%;background:var(--gold);color:#1a1405;border:3px solid #2a2410;outline:3px solid var(--gold);outline-offset:-1px;border-radius:8px;font-size:20px;font-weight:700;padding:14px;margin:12px 0;letter-spacing:2px}
+.big:disabled{background:#6e6a4c;outline-color:#6e6a4c;color:#2a2410;cursor:default}
+.ghost{background:transparent;border:none;color:var(--sub);text-decoration:underline;font-size:14px;display:block;margin:4px auto}
+.title{font-size:44px;font-weight:900;text-align:center;color:#ffd36b;letter-spacing:4px;margin:6px 0 0;
+ text-shadow:3px 0 0 #8a2b1d,-3px 0 0 #8a2b1d,0 3px 0 #8a2b1d,0 -3px 0 #8a2b1d,5px 5px 0 #1b0b06}
+.subtitle{text-align:center;color:#fff;font-weight:700;letter-spacing:2px;text-shadow:2px 2px 0 #000;margin:6px 0 10px}
+canvas.px{image-rendering:pixelated;image-rendering:crisp-edges;width:100%;display:block;border-radius:10px;border:3px solid #050b14}
+input.name{width:100%;font-size:20px;padding:12px;background:#050c18;color:#fff;border:3px solid var(--line);border-radius:6px}
+.cls{display:flex;gap:12px;align-items:center;background:var(--panel);border:3px solid #6f87a6;border-radius:10px;padding:10px;margin-bottom:10px;cursor:pointer}
+.cls.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.cls canvas{width:64px;height:64px;image-rendering:pixelated;background:#12335a;border-radius:6px;flex:none}
+.cls h4{margin:0;color:var(--gold);font-size:19px}.cls small{color:var(--sub)}.cls p{margin:4px 0 0;font-size:14px;line-height:1.5}
+.depts{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.dept{flex:none;background:var(--panel);border:2px solid #34506f;color:#5d7896;border-radius:6px;padding:6px 10px;font-size:14px}
+.dept.on{border-color:var(--gold);color:#1a1405;background:var(--gold);font-weight:700}
+#shards{display:flex;gap:8px}
+.shards{display:flex;justify-content:center;gap:14px;align-items:center;background:var(--panel);border:2px solid #1d3d63;border-radius:10px;padding:8px;margin-bottom:10px;color:var(--sub);font-size:13px}
+.shard{width:30px;height:34px;border:2px solid #34506f;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#34506f;font-size:17px}
+.shard.got{border-color:var(--gold);color:#1a1405;background:var(--gold);box-shadow:0 0 10px var(--gold2)}
+.mapwrap{position:relative}
+.isl{position:absolute;transform:translate(-50%,-50%);background:var(--panel);border:2px solid #9fb6d1;color:#dce6f2;border-radius:6px;padding:4px 8px;font-size:14px;white-space:nowrap}
+.isl.open{border-color:var(--gold);color:var(--gold);animation:pulse 1.4s infinite}
+.isl.done{border-color:var(--green);color:var(--green)}
+@keyframes pulse{50%{box-shadow:0 0 12px var(--gold2)}}
+.status{background:var(--panel2);border:3px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.status .row{display:flex;align-items:center;gap:10px}
+.status canvas{width:48px;height:48px;image-rendering:pixelated;background:#071222;border-radius:6px}
+.bar{height:12px;border:2px solid var(--line);border-radius:3px;background:#050c18;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;transition:width .35s}
+.bar.red i{background:var(--red)}.bar.cyan i{background:var(--cyan)}.bar.purple i{background:var(--purple)}.bar.exp i{background:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.card{background:var(--panel);border:2px solid #6f87a6;border-radius:6px;padding:4px 2px;text-align:center;font-size:11px;color:var(--sub);cursor:pointer}
+.card canvas{width:100%;image-rendering:pixelated}
+.card.got{border-color:var(--gold);color:var(--gold)}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;margin-top:4px}
+.hrow span:last-child{font-size:13px;color:var(--sub)}
+.scene{position:relative}
+#floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;font-weight:900;font-size:24px;text-shadow:2px 2px 0 #000,-2px -2px 0 #000;animation:up 1s forwards}
+@keyframes up{to{transform:translateY(-36px);opacity:0}}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#ring{position:absolute;inset:0;display:none;cursor:pointer}
+#ring .gold,#ring .blue{position:absolute;left:74%;top:58%;border-radius:50%;transform:translate(-50%,-50%)}
+#ring .gold{width:56px;height:56px;border:4px solid var(--gold)}
+#ring .blue{width:56px;height:56px;border:4px dashed #4aa8ff}
+#ring .hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-weight:700;text-shadow:2px 2px 0 #000}
+.btnrow{display:flex;gap:8px;margin:8px 0}
+.sbtn{flex:none;background:var(--panel);color:#dbe7f5;border:2px solid #9fb6d1;border-radius:6px;padding:8px 10px;font-size:15px}
+.sbtn.skill{background:#7a5ad6;border-color:#c9b5ff;color:#fff}.sbtn.cult{background:#2f7d5a;border-color:#8fe3b8;color:#fff}
+.sbtn:disabled{opacity:.4;cursor:default}
+.meter{font-size:13px;color:var(--sub);margin-top:2px}
+#log{max-height:150px;overflow-y:auto;font-size:15px;line-height:1.6}
+#log .e{color:var(--red)}#log .g{color:var(--green)}#log .y{color:var(--gold)}#log .s{color:var(--sub);font-size:14px}
+.intel{font-size:14px;line-height:1.65}
+.intel .crcl{color:var(--gold);font-weight:700}
+.intel .cul{margin-top:6px;padding-top:6px;border-top:1px dashed #4a6585}
+.ask{color:var(--gold);font-weight:700;font-size:17px;margin:6px 0}
+.choices button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel);color:#fff;border:3px solid var(--cyan);border-radius:8px;padding:10px;margin-bottom:8px;font-size:17px}
+.choices.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices.grid button{margin:0;font-size:15px;padding:8px}
+.choices button b{background:var(--gold);color:#1a1405;border-radius:4px;padding:2px 8px;font-size:15px}
+.choices button small{display:block;color:var(--sub);font-size:13px}
+.overlay{position:fixed;inset:0;background:rgba(3,8,16,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.overlay.on{display:flex}
+.modal{max-width:420px;width:100%;background:var(--panel2);border:4px solid var(--gold);border-radius:6px;padding:18px;max-height:90vh;overflow-y:auto}
+.modal .tag{display:inline-block;background:var(--gold);color:#1a1405;font-size:13px;padding:3px 8px;border-radius:3px}
+.modal h3{color:var(--gold);margin:10px 0}.modal p,.modal li{line-height:1.7;font-size:15px}
+.modal table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.modal td,.modal th{border-bottom:1px solid #2c4b70;padding:4px;text-align:left;vertical-align:top}
+textarea{width:100%;height:90px;background:#050c18;color:#fff;border:2px solid var(--line);border-radius:6px;font-size:12px}
+.foot{color:var(--sub);font-size:12px;line-height:1.7;text-align:center;margin-top:16px}
+.foot a{color:#9cc3ef}
+</style>
+</head>
+<body>
+<button class="topbtn" id="btnHome">✕ 回標題</button>
+<button class="topbtn" id="btnSound">♪ 關</button>
+<div class="side"><h3>這是手機遊戲</h3><div id="qr">QR code 載入中…</div><p>用手機相機掃描 QR code，<br>在手機上冒險效果最好。<br>電腦上也可以先在中間試玩。</p></div>
+
+<div class="wrap"><div class="frame">
+
+<!-- 標題 -->
+<section class="screen on" id="sTitle">
+  <div class="title">怪物醫院</div>
+  <div class="subtitle">— 第一科・感染科：抗生素之戰 —</div>
+  <canvas class="px" id="cvTitle" width="160" height="150"></canvas>
+  <button class="big" id="btnStart">按下 START</button>
+  <button class="ghost" id="btnContinue" style="display:none">繼續上次的冒險</button>
+  <button class="ghost" id="btnTransfer">存檔轉移（換瀏覽器接著玩）</button>
+  <button class="ghost" id="btnReset" style="display:none">刪除紀錄，重新開始</button>
+  <div class="foot">逐科闖關・感染科 5 區 8 戰・最終 Boss 敗血症｜教學用像素 RPG</div>
+</section>
+
+<!-- 取名 -->
+<section class="screen" id="sName">
+  <div class="box"><div class="who">感染科主任：</div>歡迎來到怪物醫院！每一科都被怪物佔領了。你的第一站是感染科，這裡的怪物全是細菌，武器就是抗生素。先告訴我你的名字吧。</div>
+  <div class="box" style="background:var(--panel2)"><div style="color:var(--sub);font-size:14px;margin-bottom:6px">你的暱稱</div><input class="name" id="inName" maxlength="8" placeholder="請填入名字"></div>
+  <button class="big" id="btnName" disabled>下一步：選擇職業</button>
+</section>
+
+<!-- 職業 -->
+<section class="screen" id="sClass">
+  <div class="box"><div class="who">感染科主任：</div>選一個職業吧。每個職業的技能每場戰鬥可用一次。</div>
+  <div id="clsList"></div>
+  <button class="big" id="btnGo" disabled>出航！</button>
+</section>
+
+<!-- 地圖 -->
+<section class="screen" id="sMap">
+  <div class="box"><div class="who">感染科主任：</div><span id="mapMsg"></span></div>
+  <div class="depts" id="depts"></div>
+  <div class="shards"><span>感染科通關碎片</span><span id="shards"></span></div>
+  <div class="mapwrap"><canvas class="px" id="cvMap" width="160" height="200"></canvas><div id="islBtns"></div></div>
+  <div class="status">
+    <div class="row"><canvas id="cvAvatar" width="16" height="16"></canvas>
+      <div style="flex:1"><div style="font-weight:700" id="stName"></div><div style="color:var(--gold);font-size:14px" id="stLv"></div></div></div>
+    <div class="bar exp"><i id="stExp"></i></div>
+    <div class="meter">抗藥性壓力（滿 100 會誕生超級細菌）<span id="stResTxt"></span></div>
+    <div class="bar purple"><i id="stRes"></i></div>
+    <div style="color:var(--sub);font-size:13px;margin-top:8px">病原圖鑑（點卡片看重點）</div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- 入島 -->
+<section class="screen" id="sIntro">
+  <canvas class="px" id="cvIntro" width="160" height="96"></canvas>
+  <div class="box" style="margin-top:10px"><div class="who" id="introTitle"></div><span id="introTxt"></span></div>
+  <button class="big" id="btnDepart">出發！</button>
+  <button class="ghost" id="btnBackMap">回地圖</button>
+</section>
+
+<!-- 戰鬥 -->
+<section class="screen" id="sBattle">
+  <div class="hrow"><span id="bMName"></span><span id="bMHp"></span></div>
+  <div class="bar red"><i id="bMBar"></i></div>
+  <div class="scene" id="scene"><canvas class="px" id="cvBattle" width="160" height="96"></canvas><div id="floaters"></div>
+    <div id="ring"><div class="gold"></div><div class="blue" id="ringBlue"></div><div class="hint">藍圈縮到金圈時點一下！</div></div></div>
+  <div class="hrow"><span id="bPName"></span><span id="bPHp"></span></div>
+  <div class="bar cyan"><i id="bPBar"></i></div>
+  <div class="meter">抗藥性壓力 <span id="bResTxt"></span></div>
+  <div class="bar purple"><i id="bResBar"></i></div>
+  <div class="btnrow"><button class="sbtn skill" id="btnSkill"></button><button class="sbtn cult" id="btnCulture">🧫 送培養</button></div>
+  <div class="box intel" id="intel"></div>
+  <div class="box"><div id="log"></div></div>
+  <div id="actArea"></div>
+</section>
+
+<!-- 結局 -->
+<section class="screen" id="sEnd">
+  <div class="title" style="font-size:34px">感染科 通關！</div>
+  <canvas class="px" id="cvEnd" width="160" height="96" style="margin-top:10px"></canvas>
+  <div class="box" style="margin-top:10px" id="endTxt"></div>
+  <button class="big" id="btnAgain">再玩一次</button>
+</section>
+
+<div class="foot">教學用途，非臨床處方依據。臨床用藥請依院內規範、最新指引與藥師建議。<br>
+參考：Meropenem、Cefazolin、Piperacillin/Tazobactam、Ceftriaxone 仿單腎功能劑量；
+<a href="https://pubmed.ncbi.nlm.nih.gov/30208454/" target="_blank" rel="noopener">MERINO 試驗（JAMA 2018;320:984-994）</a>。<br>Vancomycin 的 CrCl&lt;50 門檻為遊戲簡化，實務依 AUC／谷濃度監測。</div>
+</div></div>
+
+<div class="overlay" id="ov"><div class="modal" id="ovBody"></div></div>
+
+<script>
+// ===== 遊戲邏輯（與畫面分離，可被自動玩家重播） =====
+const DRUGS = {
+  cefazolin:  { id:'cefazolin',  name:'Cefazolin',  zh:'第一代頭孢菌素', rank:1, adjustBelow:35,
+    renal:'CrCl 11–34：半量、每 12 小時（仿單）' },
+  ceftriaxone:{ id:'ceftriaxone',name:'Ceftriaxone',zh:'第三代頭孢菌素', rank:2, adjustBelow:0,
+    renal:'單純腎功能不全、每日 ≤2 g 時不需調整（膽道＋腎雙重排除）' },
+  vancomycin: { id:'vancomycin', name:'Vancomycin（靜脈）', zh:'醣胜肽類',       rank:3, adjustBelow:50,
+    renal:'依 TDM（AUC／谷濃度）調整；本遊戲以 CrCl<50 簡化判定' },
+  ampicillin: { id:'ampicillin', name:'Ampicillin', zh:'胺基青黴素', rank:1, adjustBelow:50,
+    renal:'CrCl ≤50 需延長給藥間隔（每 6–12 小時）' },
+  vancoPO:    { id:'vancoPO',    name:'口服 Vancomycin', zh:'口服，不吸收', rank:1, adjustBelow:0,
+    renal:'口服幾乎不吸收，不需依腎功能調整' },
+  fidaxomicin:{ id:'fidaxomicin',name:'Fidaxomicin', zh:'口服窄效大環類', rank:1, adjustBelow:0,
+    renal:'口服極少吸收，不需依腎功能調整' },
+  metronidazole:{ id:'metronidazole', name:'Metronidazole', zh:'硝基咪唑類', rank:1, adjustBelow:0,
+    renal:'主要經肝代謝，腎功能不全一般不需調整' },
+  piptazo:    { id:'piptazo',    name:'Pip/Tazo',   zh:'抗綠膿青黴素複方', rank:3, adjustBelow:41,
+    renal:'CrCl ≤40 需減量（仿單）' },
+  meropenem:  { id:'meropenem',  name:'Meropenem',  zh:'碳青黴烯類',     rank:4, adjustBelow:51,
+    renal:'CrCl 26–50：原劑量改每 12 小時；10–25：半量每 12 小時（仿單）' },
+};
+const DRUG_ORDER = ['ampicillin','cefazolin','ceftriaxone','vancomycin','piptazo','meropenem','vancoPO','fidaxomicin','metronidazole'];
+const isBest = (m,id) => [].concat(m.best).includes(id);
+const bestRank = m => Math.min(...[].concat(m.best).map(id=>DRUGS[id].rank));
+const bestName = m => [].concat(m.best).map(id=>DRUGS[id].name).join(' 或 ');
+
+const MONSTERS = [
+  { id:'mssa', island:0, name:'葡萄球怪', org:'MSSA（甲氧西林敏感金黃色葡萄球菌）', hp:100, atk:13, crcl:90,
+    intro:'小腿紅腫熱痛還流膿……葡萄球怪出現了！',
+    clues:['情境：社區型，小腿蜂窩性組織炎合併膿瘍','檢體：傷口膿液','革蘭氏染色：陽性球菌，成串如葡萄'],
+    culture:['鑑定：金黃色葡萄球菌','Oxacillin：S（敏感）→ MSSA','Penicillin／Ampicillin：R（產青黴素酶）'],
+    covered:['cefazolin','ceftriaxone','vancomycin','piptazo','meropenem'], best:'cefazolin',
+    lesson:'MSSA 首選 β-lactam（如 Cefazolin）。培養前若懷疑 MRSA 可先用 Vancomycin，確認是 MSSA 後應降階，因為 β-lactam 對 MSSA 的療效優於 Vancomycin。' },
+  { id:'mrsa', island:0, name:'鐵甲葡萄王', org:'MRSA（抗甲氧西林金黃色葡萄球菌）', hp:100, atk:14, crcl:40,
+    intro:'同樣是葡萄串，但身上多了一層鐵甲……',
+    clues:['情境：長期住護理之家，曾有 MRSA 帶菌紀錄','檢體：傷口膿液','革蘭氏染色：陽性球菌，成串如葡萄'],
+    culture:['鑑定：金黃色葡萄球菌','Oxacillin：R（抗藥）→ MRSA'],
+    covered:['vancomycin'], best:'vancomycin',
+    lesson:'MRSA 對 Cefazolin、Ceftriaxone、Pip/Tazo、Meropenem 等 β-lactam 都無效，需用 Vancomycin。Vancomycin 經腎排除，腎功能下降時要依 TDM（AUC／谷濃度）調整。' },
+  { id:'ecoli', island:1, name:'鞭毛桿菌兵', org:'大腸桿菌（Ceftriaxone 敏感）', hp:100, atk:13, crcl:30,
+    intro:'發燒、腰痛、小便灼熱……鞭毛桿菌兵游過來了！',
+    clues:['情境：社區型急性腎盂腎炎，近期無住院或抗生素使用','檢體：中段尿','革蘭氏染色：陰性桿菌'],
+    culture:['鑑定：大腸桿菌（E. coli）','Ceftriaxone：S；ESBL：陰性','Cefazolin：R；Ampicillin：R'],
+    covered:['ceftriaxone','piptazo','meropenem'], best:'ceftriaxone',
+    lesson:'本例 Cefazolin 抗藥，Ceftriaxone 敏感即可使用，不必動用 Pip/Tazo 或 Meropenem。陷阱：Ceftriaxone 經膽道與腎臟雙重排除，單純腎功能不全、每日 ≤2 g 時不需減量；減量反而劑量不足。' },
+  { id:'efaecalis', island:1, name:'雙鏈球蟲', org:'糞腸球菌（Enterococcus faecalis）', hp:100, atk:14, crcl:40,
+    intro:'導尿管放了兩週，尿液混濁……雙鏈球蟲沿著管路爬進來了！',
+    clues:['情境：住院中，長期留置導尿管，導尿管相關泌尿道感染','檢體：導尿管尿液','革蘭氏染色：陽性球菌，成雙或短鏈'],
+    culture:['鑑定：糞腸球菌（E. faecalis）','Ampicillin：S；Vancomycin：S','頭孢菌素類：天生抗藥（不測）'],
+    covered:['ampicillin','vancomycin','piptazo'], partial:['meropenem'], best:'ampicillin',
+    missNotes:{ cefazolin:'腸球菌對頭孢菌素「天生抗藥」，不論第幾代都無效。', ceftriaxone:'腸球菌對頭孢菌素「天生抗藥」，不論第幾代都無效。' },
+    partialNotes:{ meropenem:'Meropenem 對糞腸球菌活性有限，不是適合的選擇。' },
+    lesson:'腸球菌對所有頭孢菌素天生抗藥，這是最常見的陷阱。Ampicillin 敏感的糞腸球菌首選 Ampicillin；Vancomycin 留給對 Ampicillin 抗藥或過敏的情況。Ampicillin 在 CrCl ≤50 需延長給藥間隔。實務上也要評估能否拔除或更換導尿管。' },
+  { id:'spneumo', island:2, name:'矛頭雙球俠', org:'肺炎鏈球菌（Streptococcus pneumoniae）', hp:100, atk:14, crcl:60,
+    intro:'突然高燒、畏寒、咳鐵鏽色痰……矛頭雙球俠舉著莢膜盾衝來！',
+    clues:['情境：社區型肺炎，住一般病房','檢體：痰液（品質良好）＋尿液肺炎鏈球菌抗原陽性','革蘭氏染色：陽性雙球菌，呈矛頭狀'],
+    culture:['鑑定：肺炎鏈球菌','Penicillin：S（非腦膜炎折點）','Ceftriaxone：S'],
+    covered:['ampicillin','ceftriaxone','vancomycin','piptazo','meropenem'], partial:['cefazolin'], best:'ampicillin',
+    partialNotes:{ cefazolin:'第一代頭孢菌素不是肺炎的建議用藥，效果打折。' },
+    lesson:'社區型肺炎經驗性治療常用 Ceftriaxone（住院病人指引建議併用 Macrolide，本遊戲聚焦 β-lactam）。培養證實是 Penicillin 敏感的肺炎鏈球菌後，可降階到 Penicillin／Ampicillin。CrCl 60 時 Ampicillin 不需調整，減量反而劑量不足。' },
+  { id:'pseudo', island:2, name:'綠膿遊俠', org:'綠膿桿菌（Pseudomonas aeruginosa）', hp:110, atk:14, crcl:35,
+    intro:'插管第 8 天，痰變綠了……綠膿遊俠帶著長鞭毛現身！',
+    clues:['情境：加護病房，使用呼吸器第 8 天（呼吸器相關肺炎）','檢體：氣管抽吸痰液','革蘭氏染色：陰性桿菌；氧化酶陽性'],
+    culture:['鑑定：綠膿桿菌','Pip/Tazo：S；Meropenem：S','Ceftriaxone：R；Cefazolin：R'],
+    covered:['piptazo','meropenem'], best:'piptazo',
+    lesson:'Cefazolin、Ceftriaxone 沒有抗綠膿桿菌活性。Pip/Tazo 敏感時可用，保留 Meropenem。CrCl ≤40 時 Pip/Tazo 要依仿單減量。' },
+  { id:'cdiff', island:3, name:'芽孢鼓槌魔', org:'困難梭菌（Clostridioides difficile）', hp:100, atk:14, crcl:25,
+    intro:'用了好幾天抗生素後，一天水瀉五、六次……芽孢鼓槌魔從腸道冒出來！',
+    clues:['情境：住院中，近期使用廣效抗生素；24 小時內 ≥3 次水瀉','檢體：糞便','特徵：產芽孢的厭氧陽性桿菌，靠毒素致病'],
+    culture:['糞便檢驗：困難梭菌毒素 B 基因（PCR）陽性','毒素 EIA：陽性','初次發作、非猛暴型'],
+    covered:['fidaxomicin','vancoPO'], partial:['metronidazole'], best:['fidaxomicin','vancoPO'],
+    missNotes:{ vancomycin:'靜脈注射的 Vancomycin 幾乎不會進入腸道，對困難梭菌腸炎無效，要用「口服」。' },
+    missDefault:'再加一種全身性抗生素，只會進一步破壞腸道菌叢，讓困難梭菌更猖獗。',
+    partialNotes:{ metronidazole:'2021 IDSA/SHEA 指引：Metronidazole 已非首選，只在無法取得 Fidaxomicin 或口服 Vancomycin 的非嚴重病例才考慮。' },
+    lesson:'困難梭菌感染通常由抗生素破壞腸道菌叢引起，第一步是停用不必要的抗生素。初次發作首選 Fidaxomicin（2021 IDSA/SHEA 建議優於 Vancomycin，可降低復發），口服 Vancomycin 也可以；Metronidazole 已非首選。靜脈 Vancomycin 進不了腸道，無效。兩種口服藥幾乎不吸收，腎功能差也不需減量。' },
+  { id:'esbl', island:4, name:'敗血症魔王', org:'產 ESBL 克雷伯氏肺炎桿菌（菌血症併敗血症）', hp:140, atk:16, crcl:45, boss:true,
+    intro:'寒顫高燒、血壓下滑、乳酸上升……產 ESBL 的克雷伯氏菌衝進血流，化身敗血症魔王！',
+    clues:['情境：近期住院且用過 Ceftriaxone；現為菌血症合併敗血症','檢體：血液培養','革蘭氏染色：陰性桿菌，莢膜明顯'],
+    culture:['鑑定：克雷伯氏肺炎桿菌','ESBL：陽性；Ceftriaxone：R','Pip/Tazo：S（體外）；Meropenem：S'],
+    covered:['meropenem'], partial:['piptazo'], best:'meropenem',
+    lesson:'MERINO 試驗（JAMA 2018）：Ceftriaxone 抗藥的大腸桿菌／克雷伯氏菌血流感染，Pip/Tazo 組 30 天死亡率 12.3%，Meropenem 組 3.7%，未達不劣性。即使體外 Pip/Tazo 敏感，菌血症仍以碳青黴烯為主。Meropenem 在 CrCl 26–50 時改為每 12 小時給藥。敗血症另一個重點是時間：拯救敗血症運動（SSC 2021）建議疑似敗血性休克時盡快、最好 1 小時內給予抗生素，所以魔王戰中每一回合無效治療都會額外傷害病人。' },
+];
+const ISLANDS = [
+  { name:'皮膚軟組織區', letter:'C', theme:'skin' },
+  { name:'泌尿道感染區', letter:'U', theme:'uro' },
+  { name:'呼吸道感染區', letter:'R', theme:'icu' },
+  { name:'腸道感染區', letter:'E', theme:'gut' },
+  { name:'敗血症重症區', letter:'S', theme:'blood' },
+];
+const CLASSES = {
+  np:   { id:'np',   name:'專科護理師', hp:110, skill:'臨床評估', desc:'病人穩定度 +25' },
+  pharm:{ id:'pharm',name:'臨床藥師',   hp:100, skill:'劑量核對', desc:'下一次給藥自動選對劑量，並說明理由' },
+  ipc:  { id:'ipc',  name:'感控師',     hp:100, skill:'抗生素管理', desc:'抗藥性壓力 −20' },
+};
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+
+function newCampaign(cls, name, seed){
+  return { name:name||'勇者', cls, level:1, exp:0, resist:0, cleared:[], seed:seed ?? (Date.now()%100000) };
+}
+function maxHp(camp){ return CLASSES[camp.cls].hp + 10*(camp.level-1); }
+
+function startBattle(camp, idx){
+  const m = MONSTERS[idx];
+  return { idx, m, mhp:m.hp, mmax:m.hp, atk:m.atk, php:maxHp(camp), pmax:maxHp(camp),
+    turn:1, cultureLeft:null, revealed:false, skillUsed:false, autoDose:false,
+    resistStart:camp.resist, rng:mulberry32((camp.seed+idx*977)>>>0), over:false, result:null, history:[], accum:0 };
+}
+
+function needsAdjust(drugId, crcl){ return crcl < DRUGS[drugId].adjustBelow; }
+
+// 免費動作：送培養
+function sendCulture(b){
+  if (b.cultureLeft!==null || b.revealed) return { ok:false, msg:'已送過培養。' };
+  b.cultureLeft = 2;
+  return { ok:true, msg:'已送檢體培養，約 2 回合後回報。' };
+}
+// 職業技能（每場一次）
+function useSkill(b, camp){
+  if (b.skillUsed) return { ok:false, msg:'技能本場已用過。' };
+  b.skillUsed = true;
+  if (camp.cls==='np'){ b.php=Math.min(b.pmax,b.php+25); return {ok:true,msg:'臨床評估：及早處理生命徵象，病人穩定度 +25。'}; }
+  if (camp.cls==='pharm'){ b.autoDose=true; return {ok:true,msg:'劑量核對：藥師會替下一次給藥核對腎功能劑量。'}; }
+  camp.resist=Math.max(0,camp.resist-20); return {ok:true,msg:'抗生素管理：審查用藥，抗藥性壓力 −20。'};
+}
+
+// 給藥回合：a = { drug, adjust:boolean, timing:1.0~1.2 }
+function resolveTurn(b, camp, a){
+  const m=b.m, d=DRUGS[a.drug], ev=[];
+  const need = needsAdjust(a.drug, m.crcl);
+  let adjust = a.adjust;
+  if (b.autoDose){ adjust = need; b.autoDose=false;
+    ev.push({t:'info', msg:`藥師核對：${d.name} ${need?'需要':'不需要'}依腎功能調整（CrCl ${m.crcl}）。${d.renal}`}); }
+  const cov = m.covered.includes(a.drug);
+  const partial = (m.partial||[]).includes(a.drug);
+  let dmg=0, tox=0; const notes=[]; let outcome;
+  if (!cov && !partial){
+    outcome='miss'; b.atk+=4;
+    notes.push(`${d.name} 不涵蓋${m.org}，細菌繼續增生（攻擊力 +4）。`);
+    const mn=(m.missNotes||{})[a.drug]||m.missDefault; if(mn) notes.push(mn);
+    if (m.boss){ tox+=10; notes.push('敗血症分秒必爭：有效抗生素每延遲一回合，病人額外 −10。'); }
+  } else {
+    let mult=1;
+    if (partial){ mult*=0.4; outcome='partial'; notes.push((m.partialNotes||{})[a.drug]||'體外雖敏感，但 MERINO 試驗顯示此情境療效較差，效果大打折扣。');
+      if (m.boss){ tox+=10; notes.push('敗血症分秒必爭：療效不足的每一回合，病人額外 −10。'); } }
+    if (adjust && !need){ mult*=0.3; b.atk+=3; notes.push(`${d.name} 在 CrCl ${m.crcl} 不需減量，減量造成血中濃度不足，細菌趁機增生（攻擊力 +3）。`); outcome=outcome||'under'; }
+    if (!adjust && need){ b.accum++; tox = 15*b.accum; notes.push(`CrCl ${m.crcl} 未調整 ${d.name}，藥物在體內蓄積（第 ${b.accum} 層）造成毒性，病人 −${tox}。`); outcome=outcome||'overdose'; }
+    const precise = b.revealed && isBest(m,a.drug);
+    if (precise){ mult*=1.5; notes.push('依培養結果降階到最窄有效藥物：精準打擊 ×1.5！'); }
+    outcome = outcome || (precise?'precise':'hit');
+    dmg = Math.round(30*mult*(a.timing||1)*(1+0.03*(camp.level-1)));
+  }
+  // 抗生素管理（stewardship）
+  let rp=0, waste=false;
+  if (b.revealed){ if (cov||partial){ const diff=d.rank-bestRank(m); if(diff>0){ rp=diff*20; waste=true; notes.push(`已知可用更窄的 ${bestName(m)}，仍用 ${d.name}：抗藥性壓力 +${rp}。`);} } }
+  else if (d.rank>=3){ rp=(d.rank-2)*5;
+    if (b.turn>2){ rp+=10; waste=true; notes.push(b.cultureLeft===null?'沒有送培養，無法依結果降階，廣效藥一直用下去：抗藥性壓力額外 +10。':'培養尚未回報，廣效藥持續使用中：抗藥性壓力額外 +10。'); } }
+  camp.resist=Math.min(100,camp.resist+rp);
+
+  b.mhp=Math.max(0,b.mhp-dmg); b.php=Math.max(0,b.php-tox);
+  ev.push({t:'player', drug:a.drug, adjust, dmg, tox, outcome, notes});
+  b.history.push({turn:b.turn, drug:a.drug, adjust, dmg, tox, outcome, revealed:b.revealed, rp, waste});
+
+  if (camp.resist>=100){ b.over=true; b.result='resist'; ev.push({t:'end',result:'resist'}); return ev; }
+  if (b.php<=0){ b.over=true; b.result='lose'; ev.push({t:'end',result:'lose'}); return ev; }
+  if (b.mhp<=0){ b.over=true; b.result='win'; ev.push({t:'end',result:'win'}); return ev; }
+  // 怪物回合
+  const hit = b.atk + Math.floor(b.rng()*5);
+  b.php=Math.max(0,b.php-hit);
+  ev.push({t:'monster', dmg:hit});
+  if (b.php<=0){ b.over=true; b.result='lose'; ev.push({t:'end',result:'lose'}); return ev; }
+  // 培養倒數
+  if (b.cultureLeft!==null && !b.revealed){ b.cultureLeft--; if(b.cultureLeft<=0){ b.revealed=true; ev.push({t:'culture'}); } }
+  b.turn++;
+  if (b.turn>12){ b.over=true; b.result='lose'; ev.push({t:'end',result:'timeout'}); }
+  return ev;
+}
+
+function finishBattle(b, camp){
+  if (b.result==='win'){
+    if (!camp.cleared.includes(b.m.id)) camp.cleared.push(b.m.id);
+    const clean = b.history.every(h=>!h.waste); const dec = clean?15:0; camp.resist=Math.max(0,camp.resist-dec);
+    camp.exp += b.m.boss?80:50;
+    let up=false; while(camp.exp>=60*camp.level){ camp.exp-=60*camp.level; camp.level++; up=true; }
+    return { up, dec, clean };
+  } else if (b.result==='resist'){ camp.resist=Math.max(0,b.resistStart-30); return { up:false, dec:0, audit:true }; }
+  else { camp.resist=b.resistStart; return { up:false, dec:0 }; }
+}
+
+if (typeof module!=='undefined') module.exports={isBest,bestRank,bestName,DRUGS,DRUG_ORDER,MONSTERS,ISLANDS,CLASSES,newCampaign,startBattle,sendCulture,useSkill,resolveTurn,finishBattle,needsAdjust,mulberry32};
+
+</script>
+<script>
+// ====================== 畫面層 ======================
+const $=id=>document.getElementById(id);
+const SAVE_KEY='abx-quest-v1';
+let camp=null, battle=null, selCls=null, phase='idle', curIdx=0, soundOn=false, firstBattleDone=false;
+
+// ---------- 存檔 ----------
+function save(){ try{ window.claude?.hot?.snapshot?.(()=>({camp,firstBattleDone})); }catch(e){} try{ localStorage.setItem(SAVE_KEY, JSON.stringify({camp,firstBattleDone})); }catch(e){} }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s&&s.camp){ camp=s.camp; firstBattleDone=!!s.firstBattleDone; return true;} }catch(e){} return false; }
+function exportCode(){ return btoa(unescape(encodeURIComponent(JSON.stringify({camp,firstBattleDone})))); }
+function importCode(c){ try{ const s=JSON.parse(decodeURIComponent(escape(atob(c.trim())))); if(s.camp&&s.camp.cls){ camp=s.camp; firstBattleDone=!!s.firstBattleDone; save(); return true;} }catch(e){} return false; }
+
+// ---------- 音效（Web Audio 8-bit） ----------
+let actx=null;
+function beep(f=440,d=.08,type='square',v=.06,slide=0){ if(!soundOn) return; try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const o=actx.createOscillator(),g=actx.createGain(); o.type=type; o.frequency.value=f; if(slide) o.frequency.linearRampToValueAtTime(f+slide,actx.currentTime+d); g.gain.value=v; g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d); o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+d);}catch(e){} }
+const SFX={ tap:()=>beep(660,.05), hit:()=>{beep(220,.12,'square',.08,-120)}, crit:()=>{beep(520,.08);setTimeout(()=>beep(880,.12),70)}, miss:()=>beep(140,.18,'sawtooth',.05), hurt:()=>beep(110,.2,'sawtooth',.07,-40), win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.14),i*110)), lose:()=>[392,330,262].forEach((f,i)=>setTimeout(()=>beep(f,.2,'triangle'),i*160)), cult:()=>[700,900].forEach((f,i)=>setTimeout(()=>beep(f,.07,'triangle'),i*80)) };
+
+// ---------- 像素繪圖工具 ----------
+function P(ctx){ return {
+  r:(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)},
+  d:(cx,cy,r,c)=>{ctx.fillStyle=c;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r*.8)ctx.fillRect(Math.round(cx+x),Math.round(cy+y),1,1)},
+  cap:(x,y,w,h,c)=>{ctx.fillStyle=c;const r=h/2;for(let j=0;j<h;j++)for(let i=0;i<w;i++){let dx=i<r?r-i-.5:(i>w-r?i-(w-r)+.5:0),dy=j-r+.5;if(dx*dx+dy*dy<=r*r)ctx.fillRect(Math.round(x+i),Math.round(y+j),1,1)}},
+}}
+function eyes(p,x,y,angry,col='#fff'){ p.r(x,y,2,2,col);p.r(x+4,y,2,2,col);p.r(x+1,y+1,1,1,'#111');p.r(x+5,y+1,1,1,'#111'); if(angry){p.r(x-1,y-1,2,1,'#111');p.r(x+5,y-1,2,1,'#111');} }
+function drawHero(ctx,x,y,cls,flash){ const p=P(ctx); const uni={np:'#4fa9e6',pharm:'#5bc79a',ipc:'#e59a4f'}[cls||'np'];
+  p.r(x-6,y+1,13,2,'rgba(0,0,0,.25)');
+  p.r(x-4,y-8,8,8,flash?'#fff':uni); p.r(x-4,y-8,8,1,'#fff'); p.r(x-1,y-7,2,4,'#fff');
+  p.r(x-3,y,2,1,'#2b2b40');p.r(x+1,y,2,1,'#2b2b40');
+  p.d(x,y-12,4,flash?'#fff':'#f6caa2'); p.r(x-4,y-16,9,3,'#6b3f22'); p.r(x-4,y-15,1,4,'#6b3f22');p.r(x+4,y-15,1,4,'#6b3f22');
+  p.r(x-3,y-19,7,3,'#fff'); p.r(x,y-18,1,1,'#ff6f91');
+  p.r(x-2,y-12,1,1,'#222');p.r(x+2,y-12,1,1,'#222'); p.r(x-1,y-10,3,1,'#d9736b');
+  p.r(x+5,y-12,1,12,'#ccd6e0'); p.r(x+4,y-15,4,4,'#bfe9ff'); p.r(x+4,y-15,4,1,'#fff'); }
+function drawMonster(ctx,id,x,y,t,flash){ const p=P(ctx); const bob=Math.round(Math.sin(t/300)*1.5); y+=bob; const F=c=>flash?'#fff':c;
+  p.r(x-12,y+9-bob,24,2,'rgba(0,0,0,.25)');
+  if(id==='mssa'||id==='mrsa'){ const c=id==='mssa'?['#a8741a','#f2c14e','#ffe08a']:['#4b2f7a','#9b6ad6','#c9a8ff'];
+    const pts=[[-6,4],[1,5],[8,3],[-3,-2],[4,-3],[0,-9],[-8,-4],[9,-4]];
+    pts.forEach(([a,b])=>p.d(x+a,y+b,5,F(c[0]))); pts.forEach(([a,b])=>{p.d(x+a,y+b,4,F(c[1]));p.r(x+a-2,y+b-3,2,1,F(c[2]))});
+    eyes(p,x-3,y-3,true); p.r(x-1,y+2,4,1,'#3a1d0c');
+    if(id==='mrsa'){ p.r(x-9,y-15,20,4,F('#9aa7b6')); p.r(x-9,y-15,20,1,'#dfe6ee'); p.r(x,y-19,2,4,F('#c23b3b'));
+      p.r(x-15,y-4,5,11,F('#8c99a8')); p.r(x-15,y-4,5,1,'#dfe6ee'); p.r(x-13,y-1,1,5,'#5d6875'); } }
+  else if(id==='ecoli'){ for(let i=0;i<8;i++){const a=i/8*Math.PI*2, ph=t/150+i; for(let k=0;k<7;k++){const rr=10+k; p.r(x+Math.cos(a)*rr*1.3+Math.sin(ph+k)*1.2,y+Math.sin(a)*rr*.8,1,1,'#f7b8cc');}}
+    p.cap(x-12,y-6,24,12,F('#a34a6c')); p.cap(x-11,y-5,22,10,F('#f08fb0')); p.r(x-7,y-4,10,1,'#ffd1e0'); eyes(p,x-4,y-2,true); p.r(x-2,y+2,4,1,'#5a1730'); }
+  else if(id==='pseudo'){ for(let k=0;k<24;k++) p.r(x+12+k,y+Math.round(Math.sin(t/120+k/3)*3),1,1,'#7af2d0');
+    for(let i=0;i<6;i++) p.r(x-14+((t/40+i*9)%30),y-10+((i*7)%20),1,1,'rgba(122,242,208,.6)');
+    p.cap(x-12,y-5,25,11,F('#1d7a63')); p.cap(x-11,y-4,23,9,F('#49c6a6')); p.r(x-7,y-3,9,1,'#a8f5e0'); eyes(p,x-4,y-2,true); p.r(x-2,y+2,4,1,'#0d3a2f');
+    p.r(x-10,y-9,8,2,F('#2f5d8a')); p.r(x-12,y-8,3,1,F('#2f5d8a')); }
+  else if(id==='spneumo'){ p.cap(x-15,y-8,30,15,'rgba(200,215,255,.35)');
+    [[-6,0],[6,0]].forEach(([a])=>{ for(let j=-6;j<=6;j++){ const w=Math.round(5*(1-Math.abs(j)/7)+1); p.r(x+a-w-1,y+j,2*w+2,1,F('#3b4fa8')); } });
+    [[-6,0],[6,0]].forEach(([a])=>{ for(let j=-5;j<=5;j++){ const w=Math.round(4*(1-Math.abs(j)/6)+1); p.r(x+a-w,y+j,2*w,1,F('#7c93ff')); } });
+    eyes(p,x-9,y-2,true); eyes(p,x+3,y-2,true); p.r(x-1,y-14,2,6,F('#c9d4e0')); p.r(x-2,y-15,4,2,F('#eef3fa')); }
+  else if(id==='efaecalis'){ const pts=[[-12,3],[-6,1],[0,-1],[6,-3],[12,-5]]; pts.forEach(([a,b])=>p.d(x+a,y+b+Math.round(Math.sin(t/200+a)),4,F('#5f7d2a'))); pts.forEach(([a,b])=>p.d(x+a,y+b+Math.round(Math.sin(t/200+a)),3,F('#a6d05a')));
+    eyes(p,x-3,y-4,true); p.r(x-1,y+1,4,1,'#2e3d12'); }
+  else if(id==='cdiff'){ p.cap(x-14,y-5,22,10,F('#7a5a2a')); p.cap(x-13,y-4,20,8,F('#c99a4e')); p.d(x+9,y,6,F('#5a4020')); p.d(x+9,y,5,F('#f0e0b0')); p.r(x+7,y-2,2,2,'#fff');
+    eyes(p,x-8,y-2,true); p.r(x-6,y+2,4,1,'#3a2a10'); for(let i=0;i<3;i++){ const yy=y+8+((t/30+i*7)%10); p.r(x-10+i*7,yy,2,3,'rgba(150,200,60,.8)'); } }
+  else if(id==='esbl'){ const pulse=Math.sin(t/200)>0;
+    p.cap(x-21,y-12,42,24,pulse?'rgba(255,214,224,.35)':'rgba(255,214,224,.22)');
+    p.cap(x-18,y-9,36,18,F('#7a1630')); p.cap(x-17,y-8,34,16,F('#d0435b')); p.r(x-11,y-6,16,2,'#ff97a8');
+    for(let i=-2;i<=2;i++){ p.r(x+i*6-1,y-16,3,4,F('#f5d27a')); p.r(x+i*6,y-18,1,2,F('#fff3c4')); }
+    p.r(x-8,y-3,4,3,'#ffe36b');p.r(x+4,y-3,4,3,'#ffe36b');p.r(x-7,y-2,2,1,'#111');p.r(x+5,y-2,2,1,'#111');
+    p.r(x-9,y-5,5,1,'#111');p.r(x+4,y-5,5,1,'#111'); p.r(x-4,y+3,8,2,'#3a0612'); p.r(x-3,y+3,1,1,'#fff');p.r(x+2,y+3,1,1,'#fff'); } }
+function drawBG(ctx,theme,t){ const p=P(ctx), W=160,H=96;
+  if(theme==='skin'||theme==='uro'){ const wall=theme==='skin'?['#d8efe0','#c6e3d0']:['#dbe8f5','#c8d9ec'], floor=theme==='skin'?'#b7a58c':'#a9b8c9';
+    p.r(0,0,W,62,wall[0]); for(let x=0;x<W;x+=12) p.r(x,0,1,62,wall[1]); p.r(0,54,W,8,'#f4f6f8'); p.r(0,62,W,34,floor); for(let x=0;x<W;x+=16) p.r(x,62,1,34,'rgba(0,0,0,.08)');
+    p.r(10,8,34,24,'#6b7f93'); p.r(12,10,30,20,theme==='skin'?'#8fd3ff':'#ffbe8a'); p.r(26,10,2,20,'#6b7f93'); p.r(12,19,30,2,'#6b7f93');
+    p.d(18+(t/500)%8,14,3,'#fff'); p.r(12,24,30,6,theme==='skin'?'#5fb36a':'#d98a5a');
+    p.r(62,36,40,10,'#ffffff'); p.r(62,34,10,4,'#e8eef4'); p.r(62,46,2,12,'#8a99a8'); p.r(100,46,2,12,'#8a99a8'); p.r(70,37,30,8,theme==='skin'?'#9fd5ae':'#9cc3ef');
+    p.r(140,10,2,48,'#aab6c2'); p.r(136,10,10,2,'#aab6c2'); p.r(137,12,7,10,'#e6f5ff'); p.r(140,22,1,14,'#9cc3ef');
+    if(theme==='uro'){ p.r(110,20,18,12,'#ffffff'); p.r(112,22,14,2,'#f5d27a'); p.r(112,26,10,1,'#9fb3bf'); p.r(112,28,12,1,'#9fb3bf'); } }
+  else if(theme==='icu'){ p.r(0,0,W,60,'#d9e4ea'); for(let x=0;x<W;x+=16) p.r(x,0,1,60,'#c4d2da'); p.r(0,60,W,36,'#9fb3bf'); for(let x=0;x<W;x+=20) p.r(x,60,1,36,'#8aa0ad');
+    p.r(52,10,46,28,'#1d2b36'); p.r(54,12,42,24,'#06141c'); for(let i=0;i<40;i++){const v=((i+Math.floor(t/60))%14===0)?-7:((i+Math.floor(t/60))%14===1?5:0); p.r(55+i,24+v,1,1,'#55ff9a');}
+    p.r(60,38,30,2,'#7a8a95'); p.r(12,8,26,20,'#9ed2f0'); p.r(12,8,26,1,'#fff'); p.r(24,8,1,20,'#fff'); }
+  else if(theme==='gut'){ ['#5a1f2e','#6e2a3a','#833646'].forEach((c,i)=>p.r(0,i*20,W,20,c)); p.r(0,60,W,36,'#c97a7a');
+    for(let x=0;x<W;x+=10){ const h=10+((x*7)%6); p.cap(x,60-h,8,h+6,'#e39a96'); p.r(x+2,60-h+2,2,h-2,'#f3b8b0'); }
+    for(let i=0;i<8;i++) p.d((i*23+t/40)%W,70+(i*9)%20,1,'#f5d8a0'); }
+  else { ['#2a0610','#3a0a14','#4a0f1c','#5a1424'].forEach((c,i)=>p.r(0,i*24,W,24,c));
+    for(let i=0;i<12;i++){ const xx=(i*41+t/25*(1+i%3))%(W+20)-10, yy=8+(i*23)%80; p.d(xx,yy,4,'#b8304a'); p.d(xx,yy,2,'#8f1f36'); } } }
+function drawTitle(t){ const c=$('cvTitle'),ctx=c.getContext('2d'),p=P(ctx),W=160;
+  ['#2b3f8f','#3f4fa0','#5a5fb0','#7a6fbf','#9a7fc8'].forEach((col,i)=>p.r(0,i*12,W,12,col));
+  for(let i=0;i<14;i++) p.r((i*37)%W,(i*11)%50,1,1,(Math.floor(t/400)+i)%3?'#fff':'#9ab');
+  p.r(30,30,100,72,'#3a4a5e'); p.r(32,32,96,68,'#c9d4de'); p.r(32,32,96,3,'#eef3f7');
+  for(let f=0;f<4;f++) for(let w=0;w<6;w++){ const lit=((w+f*3+Math.floor(t/700))%5)!==0; p.r(38+w*15,40+f*14,9,8,lit?'#ffe58a':'#4b5b70'); }
+  p.r(66,18,28,14,'#3a4a5e'); p.r(68,20,24,10,'#e9f1f5'); p.r(78,21,4,8,'#3fbf7f'); p.r(76,23,8,4,'#3fbf7f');
+  p.r(70,86,20,16,'#6b4a2e'); p.r(79,86,2,16,'#3a2a1a');
+  p.r(0,102,W,48,'#5f7d63'); p.r(0,102,W,2,'#88a98b'); p.r(56,102,48,48,'#9aa3ad');
+  drawHero(ctx,80,134,'np',false); drawMonster(ctx,'mssa',24,120,t,false); drawMonster(ctx,'ecoli',128,124,t,false); drawMonster(ctx,'pseudo',136,142,t,false); drawMonster(ctx,'cdiff',112,144,t,false); drawMonster(ctx,'mrsa',46,145,t,false); }
+const ISL_POS=[[40,178],[118,146],[42,108],[118,70],[66,28]];
+const ROOM_COL=['#3fa34d','#4aa3e0','#9fb3bf','#c9a14a','#b8304a'];
+function drawMap(t){ const c=$('cvMap'),ctx=c.getContext('2d'),p=P(ctx); p.r(0,0,160,200,'#2a3646');
+  for(let y=0;y<200;y+=8) for(let x=0;x<160;x+=8) p.r(x,y,8,8,((x+y)/8)%2?'#cfd8de':'#c3cdd4');
+  for(let i=0;i<4;i++){ const [a,b]=ISL_POS[i],[c2,d]=ISL_POS[i+1]; p.r(Math.min(a,c2)-3,b-3,Math.abs(c2-a)+6,6,'#e8ecef'); p.r(c2-3,Math.min(b,d)-3,6,Math.abs(d-b)+6,'#e8ecef');
+    for(let k=0;k<=14;k++){ if((k+Math.floor(t/250))%2){ const x=k<=7?a+(c2-a)*k/7:c2, y=k<=7?b:b+(d-b)*(k-7)/7; p.r(x-1,y-1,2,2,'#f5b942'); } } }
+  ISL_POS.forEach(([x,y],i)=>{ const w=i===4?46:40,h=i===4?30:26; p.r(x-w/2-2,y-h/2-2,w+4,h+4,'#3a4a5e'); p.r(x-w/2,y-h/2,w,h,'#f4f1e8'); p.r(x-w/2,y-h/2,w,5,ROOM_COL[i]);
+    if(i===3){ p.r(x-10,y-4,20,7,'#ffffff'); p.r(x-10,y-4,20,2,'#e8c98a'); }
+    if(i<3){ p.r(x-14,y-4,12,7,'#ffffff'); p.r(x-14,y-4,12,2,'#9ad0f5'); p.r(x+4,y-4,12,7,'#ffffff'); p.r(x+4,y-4,12,2,'#9ad0f5'); }
+    if(i===2){ p.r(x-3,y+5,8,6,'#1d2b36'); p.r(x-2,y+7,6,1,'#55ff9a'); }
+    if(i===4){ p.r(x-8,y-6,16,9,'#ffffff'); p.r(x-8,y-6,16,2,'#e46a7e'); p.r(x+10,y-8,2,14,'#aab'); p.r(x+8,y-9,6,5,'#d0435b'); }
+    if(!islandOpen(i)){ ctx.fillStyle='rgba(40,50,64,.82)'; ctx.fillRect(x-w/2,y-h/2,w,h); p.r(x-3,y-3,7,6,'#8a9bb0'); p.r(x-2,y-6,5,3,'#8a9bb0'); p.r(x-1,y-5,3,2,'rgba(40,50,64,1)'); }
+    else if(!camp||!islandDone(i)){ drawMonster(ctx,MONSTERS.find(m=>m.island===i&&!(camp&&camp.cleared.includes(m.id)))?.id||'mssa',x+12,y+4,t,false); } });
+  if(camp){ const i=currentIsland(); const [x,y]=ISL_POS[i]; drawHero(ctx,x-12,y+12+Math.round(Math.sin(t/250)),camp.cls,false); } }
+const DEPTS=['感染科','心臟科','腎臟科','胸腔科','內分泌科','急診科'];
+function drawIcon(canvas,fn){ const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); fn(ctx); }
+
+// ---------- 進度判定 ----------
+function monsterOpen(i){ return i===0 || camp.cleared.includes(MONSTERS[i-1].id); }
+function islandOpen(i){ if(!camp) return i===0; const first=MONSTERS.findIndex(m=>m.island===i); return monsterOpen(first); }
+function islandDone(i){ return MONSTERS.filter(m=>m.island===i).every(m=>camp.cleared.includes(m.id)); }
+function currentIsland(){ for(let i=0;i<ISLANDS.length;i++) if(!islandDone(i)) return i; return ISLANDS.length-1; }
+
+// ---------- 畫面切換 ----------
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); }
+let tick=0; function loop(ts){ tick=ts; if($('sTitle').classList.contains('on')) drawTitle(ts); if($('sMap').classList.contains('on')) drawMap(ts);
+  if($('sIntro').classList.contains('on')) renderScene($('cvIntro'),MONSTERS[curIdx],ts,{});
+  if($('sBattle').classList.contains('on')&&battle) renderScene($('cvBattle'),battle.m,ts,anim);
+  if($('sEnd').classList.contains('on')){ const ctx=$('cvEnd').getContext('2d'); drawBG(ctx,'skin',ts); drawHero(ctx,80,80,camp.cls,false); }
+  requestAnimationFrame(loop); }
+let anim={heroDx:0,monDx:0,heroFlash:0,monFlash:0,monGone:false};
+function renderScene(cv,m,t,a){ const ctx=cv.getContext('2d'); drawBG(ctx,ISLANDS[m.island].theme,t);
+  drawHero(ctx,38+(a.heroDx||0),78,camp?camp.cls:'np',(a.heroFlash||0)>t);
+  if(!a.monGone) drawMonster(ctx,m.id,118+(a.monDx||0),m.boss?60:64,t,(a.monFlash||0)>t); }
+
+// ---------- 標題 / 取名 / 職業 ----------
+$('btnStart').onclick=()=>{ SFX.tap(); show('sName'); $('inName').focus(); };
+$('btnContinue').onclick=()=>{ SFX.tap(); openMap(); };
+$('inName').oninput=e=>{ $('btnName').disabled=!e.target.value.trim(); };
+$('btnName').onclick=()=>{ SFX.tap(); buildClassList(); show('sClass'); };
+function buildClassList(){ const box=$('clsList'); box.innerHTML='';
+  Object.values(CLASSES).forEach(c=>{ const d=document.createElement('div'); d.className='cls';
+    d.innerHTML=`<canvas width="24" height="24"></canvas><div><h4>${c.name}</h4><small>病人穩定度 ${c.hp}</small><p>技能：<b>${c.skill}</b>——${c.desc}</p></div>`;
+    drawIcon(d.querySelector('canvas'),ctx=>drawHero(ctx,11,22,c.id,false));
+    d.onclick=()=>{ SFX.tap(); selCls=c.id; box.querySelectorAll('.cls').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); $('btnGo').disabled=false; };
+    box.appendChild(d); }); }
+$('btnGo').onclick=()=>{ SFX.win(); camp=newCampaign(selCls,$('inName').value.trim()); firstBattleDone=false; save(); openMap(); };
+
+// ---------- 地圖 ----------
+function openMap(){ show('sMap');
+  const ci=currentIsland(); const allDone=camp.cleared.length===MONSTERS.length;
+  $('mapMsg').textContent = allDone?`${camp.name}，感染科已經通關！下一科施工中，可以回任何一區複習。`:`${camp.name}，感染科「${ISLANDS[ci].name}」有細菌怪物作亂！從亮起來的病區開始，一路打到敗血症魔王。`;
+  $('depts').innerHTML=DEPTS.map((d,i)=>`<button class="dept ${i===0?'on':''}" data-i="${i}">${i===0?'🦠 ':'🔒 '}${d}</button>`).join('');
+  $('depts').querySelectorAll('.dept').forEach(b=>b.onclick=()=>{ if(b.dataset.i==='0') return; SFX.miss();
+    modal(`<span class="tag">樓層導覽</span><h3>${DEPTS[b.dataset.i]}・尚未開放</h3><p>通關感染科後，下一科會用同樣的規則設計：怪物是該科的疾病，武器是該科的處置，選錯就會輸。</p><button class="big" onclick="closeModal()">知道了</button>`); });
+  $('shards').innerHTML=ISLANDS.map((s,i)=>`<span class="shard ${islandDone(i)?'got':''}">${s.letter}</span>`).join('');
+  $('islBtns').innerHTML='';
+  ISL_POS.forEach(([x,y],i)=>{ const b=document.createElement('button'); b.className='isl '+(islandDone(i)?'done':(islandOpen(i)?'open':''));
+    b.style.left=(x/160*100)+'%'; b.style.top=((y+20)/200*100)+'%';
+    b.textContent=`${ISLANDS[i].letter} ${ISLANDS[i].name}`+(islandOpen(i)?(islandDone(i)?' ✓':''):'・上鎖');
+    b.onclick=()=>{ if(!islandOpen(i)) { SFX.miss(); return; } SFX.tap(); openIntro(i); }; $('islBtns').appendChild(b); });
+  $('stName').textContent=`${camp.name}・${CLASSES[camp.cls].name}`; $('stLv').textContent=`Lv ${camp.level}　EXP ${camp.exp}/${60*camp.level}`;
+  $('stExp').style.width=(camp.exp/(60*camp.level)*100)+'%'; $('stRes').style.width=camp.resist+'%'; $('stResTxt').textContent=` ${camp.resist}/100`;
+  drawIcon($('cvAvatar'),ctx=>drawHero(ctx,7,15,camp.cls,false));
+  const cards=$('cards'); cards.innerHTML='';
+  MONSTERS.forEach(m=>{ const got=camp.cleared.includes(m.id); const d=document.createElement('div'); d.className='card'+(got?' got':'');
+    d.innerHTML=`<canvas width="40" height="32"></canvas><div>${got?m.name:'？？？'}</div>`;
+    drawIcon(d.querySelector('canvas'),ctx=>{ if(got) drawMonster(ctx,m.id,20,m.boss?18:19,0,false); else {ctx.fillStyle='#34506f';ctx.fillRect(14,8,12,14);} });
+    d.onclick=()=>{ if(!got){ modal(`<span class="tag">病原圖鑑</span><h3>？？？</h3><p>打倒這隻病原菌後解鎖重點整理。</p><button class="big" onclick="closeModal()">知道了</button>`); return; }
+      modal(`<span class="tag">病原圖鑑</span><h3>${m.name}｜${m.org}</h3><p>${m.lesson}</p><button class="big" onclick="closeModal()">知道了</button>`); };
+    cards.appendChild(d); });
+  save(); }
+
+// ---------- 入島 ----------
+function openIntro(island){ const list=MONSTERS.map((m,i)=>({m,i})).filter(o=>o.m.island===island);
+  const next=list.find(o=>!camp.cleared.includes(o.m.id))||list[list.length-1]; curIdx=next.i;
+  $('introTitle').textContent=`★ 感染科・${ISLANDS[island].name}${next.m.boss?'・最終 Boss':''}`;
+  $('introTxt').textContent=`${next.m.intro}（本區 ${list.findIndex(o=>o.i===curIdx)+1}／${list.length} 戰）`; show('sIntro'); }
+$('btnDepart').onclick=()=>{ SFX.tap(); startFight(curIdx); };
+$('btnBackMap').onclick=()=>{ SFX.tap(); openMap(); };
+
+// ---------- 戰鬥 ----------
+function startFight(i){ battle=startBattle(camp,i); anim={heroDx:0,monDx:0,heroFlash:0,monFlash:0,monGone:false};
+  $('log').innerHTML=''; show('sBattle'); updateBattleUI();
+  addLog(`<span class="y">${battle.m.name}</span>出現了！`); addLog(`「${battle.m.intro}」`,'s');
+  $('actArea').innerHTML=`<button class="big" id="btnFight">迎戰！</button>`;
+  $('btnFight').onclick=()=>{ SFX.tap(); if(!firstBattleDone) tutorial(0); else pickDrug(); }; }
+function updateBattleUI(){ const b=battle,m=b.m;
+  $('bMName').textContent=m.name; $('bMHp').textContent=`HP ${b.mhp}/${b.mmax}　攻擊 ${b.atk}`; $('bMBar').style.width=(b.mhp/b.mmax*100)+'%';
+  $('bPName').textContent=`${camp.name}・${CLASSES[camp.cls].name} Lv ${camp.level}`; $('bPHp').textContent=`病人穩定度 ${b.php}/${b.pmax}`; $('bPBar').style.width=(b.php/b.pmax*100)+'%';
+  $('bResTxt').textContent=`${camp.resist}/100`; $('bResBar').style.width=camp.resist+'%';
+  $('btnSkill').textContent=`✦ ${CLASSES[camp.cls].skill}`; $('btnSkill').disabled=b.skillUsed||b.over;
+  $('btnCulture').textContent=b.revealed?'🧫 培養已回報':(b.cultureLeft!==null?`🧫 培養中（剩 ${b.cultureLeft} 回合）`:'🧫 送培養');
+  $('btnCulture').disabled=b.cultureLeft!==null||b.revealed||b.over;
+  $('intel').innerHTML=`<div class="who" style="color:var(--gold);font-weight:700">病原情報</div>${m.clues.map(c=>'・'+c).join('<br>')}<br><span class="crcl">・病人腎功能：CrCl ${m.crcl} mL/min</span>`+
+    `<div class="cul">${b.revealed?'<b style="color:var(--green)">培養與藥敏結果</b><br>'+m.culture.map(c=>'・'+c).join('<br>'):(b.cultureLeft!==null?'培養中……結果回報前請先做經驗性治療。':'尚未送培養。')}</div>`; }
+function addLog(html,cls=''){ const d=document.createElement('div'); if(cls) d.className=cls; d.innerHTML=html; $('log').appendChild(d); $('log').scrollTop=1e6; }
+$('btnSkill').onclick=()=>{ if(phase!=='drug'&&phase!=='dose') return; const r=useSkill(battle,camp); if(r.ok){SFX.cult(); addLog('✦ '+r.msg,'g'); updateBattleUI();} };
+$('btnCulture').onclick=()=>{ if(phase!=='drug'&&phase!=='dose') return; const r=sendCulture(battle); if(r.ok){SFX.cult(); addLog('🧫 '+r.msg,'g'); updateBattleUI();} };
+function pickDrug(){ phase='drug'; updateBattleUI();
+  $('actArea').innerHTML=`<div class="ask">第 ${battle.turn} 回合：要用哪一種抗生素？</div><div class="choices grid">${DRUG_ORDER.map((id,k)=>`<button data-d="${id}"><b>${k+1}</b><span>${DRUGS[id].name}<small>${DRUGS[id].zh}</small></span></button>`).join('')}</div>`;
+  $('actArea').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{ SFX.tap(); pickDose(btn.dataset.d); }); }
+function pickDose(drug){ phase='dose';
+  $('actArea').innerHTML=`<div class="ask">${DRUGS[drug].name} 的劑量？（CrCl ${battle.m.crcl}）</div><div class="choices">
+   <button data-a="0"><b>1</b><span>標準劑量</span></button><button data-a="1"><b>2</b><span>依腎功能調整<small>減量或延長給藥間隔</small></span></button></div>
+   <button class="ghost" id="btnBackDrug">← 重選藥物</button>`;
+  $('actArea').querySelectorAll('button[data-a]').forEach(btn=>btn.onclick=()=>{ SFX.tap(); ringThen(mult=>act(drug,btn.dataset.a==='1',mult)); });
+  $('btnBackDrug').onclick=()=>pickDrug(); }
+function ringThen(cb){ phase='ring'; $('actArea').innerHTML=''; const ring=$('ring'), blue=$('ringBlue'); ring.style.display='block'; const t0=performance.now(); let done=false;
+  const scale=()=>{ const k=(performance.now()-t0)/1100; return Math.max(.5,2.6-1.6*k); };
+  const step=()=>{ if(done) return; const s=scale(); blue.style.transform=`translate(-50%,-50%) scale(${s})`; if(performance.now()-t0>1600) finish(); else requestAnimationFrame(step); };
+  const finish=()=>{ if(done) return; done=true; const s=scale(); ring.style.display='none'; const d=Math.abs(s-1); const mult=d<.12?1.2:(d<.3?1.1:1.0);
+    floater(mult===1.2?'完美時機！':(mult===1.1?'不錯！':'時機偏了'),'#f5d27a',40); cb(mult); };
+  ring.onclick=finish; requestAnimationFrame(step); }
+function floater(txt,col,xPct,yPct=40){ const d=document.createElement('div'); d.className='fl'; d.textContent=txt; d.style.color=col; d.style.left=xPct+'%'; d.style.top=yPct+'%'; $('floaters').appendChild(d); setTimeout(()=>d.remove(),1000); }
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function act(drug,adjust,mult){ phase='anim'; const ev=resolveTurn(battle,camp,{drug,adjust,timing:mult});
+  for(const e of ev){
+    if(e.t==='info'){ addLog('💊 '+e.msg,'g'); await wait(400); }
+    if(e.t==='player'){ const d=DRUGS[e.drug]; addLog(`你給予 <b>${d.name}</b>（${e.adjust?'依腎功能調整':'標準劑量'}）`);
+      anim.heroDx=14; await wait(160); anim.heroDx=0;
+      if(e.dmg>0){ anim.monFlash=tick+250; (e.outcome==='precise'?SFX.crit:SFX.hit)(); floater('-'+e.dmg, e.outcome==='precise'?'#ffe36b':'#fff',70,30); addLog(`${battle.m.name} 受到 <b>${e.dmg}</b> 點傷害。`, e.outcome==='precise'?'y':''); }
+      else { SFX.miss(); floater('無效！','#9fb6d1',70,30); }
+      e.notes.forEach(n=>addLog('→ '+n, /無效|不涵蓋|毒性|不足|壓力|折扣/.test(n)?'e':'g'));
+      if(e.tox>0){ await wait(300); anim.heroFlash=tick+300; SFX.hurt(); floater('-'+e.tox,'#ef5b5b',22,40); }
+      updateBattleUI(); await wait(650); }
+    if(e.t==='monster'){ anim.monDx=-16; await wait(160); anim.monDx=0; anim.heroFlash=tick+250; SFX.hurt(); $('scene').classList.add('shake'); setTimeout(()=>$('scene').classList.remove('shake'),300);
+      floater('-'+e.dmg,'#ef5b5b',22,40); addLog(`${battle.m.name} 反撲！病人穩定度 −${e.dmg}。`,'e'); updateBattleUI(); await wait(600); }
+    if(e.t==='culture'){ SFX.cult(); addLog('🧫 培養與藥敏報告出來了！看看「病原情報」，有沒有更窄的藥可以用？','y'); updateBattleUI(); await wait(400); }
+    if(e.t==='end'){ await endBattle(e.result); return; } }
+  pickDrug(); }
+async function endBattle(result){ phase='end'; const m=battle.m; if(result==='win'){ anim.monGone=true; SFX.win(); } else SFX.lose();
+  const fin=finishBattle(battle,camp); save(); updateBattleUI();
+  const rows=battle.history.map(h=>`<tr><td>${h.turn}</td><td>${DRUGS[h.drug].name}${h.revealed?'':'<br><small>（培養前）</small>'}</td><td>${h.adjust?'調整':'標準'}</td><td>${{miss:'無效',partial:'效果打折',under:'劑量不足',overdose:'毒性蓄積',precise:'精準打擊',hit:'有效'}[h.outcome]}${h.rp?`<br><small>壓力+${h.rp}</small>`:''}</td></tr>`).join('');
+  const head={win:'勝利！',lose:'病人撐不住了……',timeout:'病程拖太久了……',resist:'超級細菌誕生了……'}[result];
+  const isFinal=result==='win'&&camp.cleared.length===MONSTERS.length&&m.boss;
+  modal(`<span class="tag">${result==='win'?'戰鬥結算':'戰鬥失敗'}</span><h3>${head}</h3>
+    ${result==='win'?`<p>獲得 EXP ${m.boss?80:50}。${fin.clean?'全程沒有不必要的廣效藥，抗藥性壓力 −15！':'這場有不必要的廣效用藥，抗藥性壓力沒有下降。'}${fin.up?`<b style="color:var(--gold)">升級！Lv ${camp.level}，病人穩定度上限提高。</b>`:''}<br>解鎖圖鑑：<b>${m.name}</b></p>`:(fin.audit?'<p>感控小組介入審查全院用藥，抗藥性壓力 −30。下次培養報告出來後，記得換成最窄而有效的藥！</p>':'<p>抗藥性壓力已還原到開戰前。看看下面的回顧再挑戰一次！</p>')}
+    <p style="color:var(--gold);font-weight:700;margin-bottom:0">本場回顧</p><table><tr><th>回合</th><th>藥物</th><th>劑量</th><th>結果</th></tr>${rows}</table>
+    <p style="color:var(--gold);font-weight:700;margin-bottom:0">正確做法</p><p style="margin-top:4px">${m.lesson}</p>
+    ${result==='win'?`<button class="big" id="mNext">${isFinal?'看結局':'回地圖'}</button>`:`<button class="big" id="mRetry">再挑戰</button><button class="ghost" id="mMap">回地圖</button>`}`);
+  if(result==='win'){ firstBattleDone=true; save(); $('mNext').onclick=()=>{ closeModal(); isFinal?openEnd():openMap(); }; }
+  else { $('mRetry').onclick=()=>{ closeModal(); startFight(battle.idx); }; $('mMap').onclick=()=>{ closeModal(); openMap(); }; } }
+function openEnd(){ show('sEnd'); $('endTxt').innerHTML=`<div class="who">感染科主任：</div>${camp.name}，你收齊了 C・U・R・E・S，打倒了敗血症魔王！<br>最後抗藥性壓力：<b>${camp.resist}</b>／100　等級：Lv ${camp.level}<br><br>你學會了：<br>・先看革蘭氏染色、檢體與情境做經驗性治療<br>・一定要送培養，結果出來就降階到最窄有效的藥<br>・依 CrCl 調整劑量，但 Ceftriaxone 單純腎功能不全不需減量<br>・MRSA 用 Vancomycin；綠膿桿菌要選有抗綠膿活性的藥<br>・腸球菌對頭孢菌素天生抗藥，首選 Ampicillin<br>・肺炎鏈球菌對 Penicillin 敏感時可降階到 Ampicillin<br>・困難梭菌用 Fidaxomicin 或「口服」Vancomycin，靜脈 Vancomycin 無效<br>・ESBL 菌血症即使體外 Pip/Tazo 敏感，仍以 Meropenem 為主（MERINO）<br>・敗血症要搶時間，越早給有效抗生素越好<br><br><b style="color:var(--gold)">下一科（心臟科、腎臟科……）施工中，敬請期待！</b>`; }
+$('btnAgain').onclick=()=>{ try{localStorage.removeItem(SAVE_KEY);}catch(e){} camp=null; show('sTitle'); refreshTitle(); };
+
+// ---------- 新手教學 ----------
+const TUT=[
+ ['敵人就是病原菌！','看「病原情報」：檢體、革蘭氏染色、型態、感染情境，還有病人的腎功能（CrCl）。'],
+ ['選藥，再選劑量','藥物沒涵蓋這隻菌＝完全無效，細菌還會變強。<br>腎功能差卻用標準劑量＝藥物蓄積反傷病人；不需調整卻減量＝劑量不足。'],
+ ['記得送培養！','「送培養」不花回合，但要等 2 回合才回報。報告出來後，改用<b>最窄而有效</b>的藥＝精準打擊 ×1.5。'],
+ ['小心抗藥性壓力','明明有更窄的藥卻繼續用廣效藥，抗藥性壓力會上升；滿 100 就誕生超級細菌。<br>出手時藍圈縮到金圈點一下，只會影響傷害大小，<b>有沒有效只由你的選擇決定</b>。'],
+];
+function tutorial(k){ modal(`<span class="tag">新手教學</span><h3>${TUT[k][0]}</h3><p>${TUT[k][1]}</p><div style="text-align:right;color:var(--sub);font-size:13px">${k+1}／${TUT.length}</div><button class="big" id="tutNext">知道了！</button>`);
+  $('tutNext').onclick=()=>{ SFX.tap(); if(k<TUT.length-1) tutorial(k+1); else { closeModal(); pickDrug(); } }; }
+
+// ---------- 彈窗 / 雜項 ----------
+function modal(html){ $('ovBody').innerHTML=html; $('ov').classList.add('on'); }
+function closeModal(){ $('ov').classList.remove('on'); }
+$('btnTransfer').onclick=()=>{ modal(`<span class="tag">存檔轉移</span><h3>帶著進度換瀏覽器</h3><p>複製這串代碼，在另一個瀏覽器貼上即可接著玩。</p><textarea id="exCode" readonly>${camp||load()?exportCode():'（目前還沒有存檔）'}</textarea><p>貼上代碼匯入：</p><textarea id="imCode"></textarea><button class="big" id="doImport">匯入</button><button class="ghost" onclick="closeModal()">關閉</button>`);
+  $('doImport').onclick=()=>{ if(importCode($('imCode').value)){ closeModal(); openMap(); } else { $('imCode').value=''; $('imCode').placeholder='代碼無法讀取，請再確認一次'; } }; };
+$('btnSound').onclick=()=>{ soundOn=!soundOn; $('btnSound').textContent=soundOn?'♪ 開':'♪ 關'; SFX.tap(); };
+$('btnHome').onclick=()=>{ closeModal(); show('sTitle'); refreshTitle(); };
+function refreshTitle(){ const has=!!(camp||load()); $('btnContinue').style.display = has?'block':'none'; $('btnReset').style.display = has?'block':'none'; }
+$('btnReset').onclick=()=>{ modal(`<span class="tag">刪除紀錄</span><h3>確定要從頭開始嗎？</h3><p>等級、圖鑑、通關碎片和抗藥性壓力都會清空，刪除後無法復原。<br>想保留一份備份，可以先到「存檔轉移」複製代碼。</p><button class="big" id="doReset">確定刪除，重新開始</button><button class="ghost" onclick="closeModal()">取消</button>`);
+  $('doReset').onclick=()=>{ try{localStorage.removeItem(SAVE_KEY);}catch(e){} try{window.claude?.hot?.snapshot?.(()=>({}));}catch(e){} camp=null; battle=null; firstBattleDone=false; closeModal(); refreshTitle(); show('sName'); $('inName').value=''; $('btnName').disabled=true; }; };
+document.addEventListener('keydown',e=>{ if(phase==='ring'&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); $('ring').click(); return; }
+  if(phase==='drug'&&'123456789'.includes(e.key)){ const b=$('actArea').querySelectorAll('button')[+e.key-1]; b&&b.click(); }
+  if(phase==='dose'&&'12'.includes(e.key)){ const b=$('actArea').querySelectorAll('button[data-a]')[+e.key-1]; b&&b.click(); } });
+(function qr(){ if(innerWidth<900) return; const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  s.onload=()=>{ $('qr').textContent=''; try{ new QRCode($('qr'),{text:/claude/.test(location.hostname)?'https://claude.ai/artifact/AeMmxJhQyJ9Hy44j1fHL34':location.href,width:180,height:180}); }catch(e){ $('qr').textContent='（無法產生 QR code）'; } };
+  s.onerror=()=>{ $('qr').textContent='（無法產生 QR code，請直接分享網址）'; }; document.head.appendChild(s); })();
+function boot(d){ if(d&&d.camp){ camp=d.camp; firstBattleDone=!!d.firstBattleDone; } refreshTitle(); requestAnimationFrame(loop); }
+try{ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data??{}); }catch(e){ boot({}); }
+</script>
+</body>
+</html>
