@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>怪物醫院｜感染科：抗生素之戰</title>
-<meta name="claude:search" content="可愛粉嫩 Q 版風回合制打怪 RPG 學習遊戲，玩家在怪物醫院的感染科用抗生素對抗細菌怪物，最後挑戰敗血症魔王。玩家要依革蘭氏染色、檢體與腎功能選藥與劑量，送培養後降階，並管理抗藥性壓力。奶油米色底、馬卡龍色圓滾滾細菌角色的手機直式版面，類似寶可夢式回合戰鬥的醫學教育遊戲。">
+<meta name="claude:search" content="可愛粉嫩 Q 版風回合制打怪 RPG 學習遊戲，玩家在怪物醫院的感染科用抗生素對抗細菌怪物，最後挑戰敗血症魔王。玩家要依革蘭氏染色、檢體與腎功能選藥與劑量，送培養後降階，並管理抗藥性壓力。奶油米色底、馬卡龍色圓滾滾細菌角色的手機直式版面，類似寶可夢式回合戰鬥的醫學教育遊戲。分低中高三級學習路線，每場先處理發燒、從感染部位推理病原（偵探玩法），高級加入抗藥性機轉與敗血性休克處置。">
 <style>
 :root{--bg:#fbf5ee;--panel:#ffffff;--panel2:#fff5f9;--line:#f0d9e4;--ink:#5b4352;--gold:#c94f80;--butter:#ffd98a;--pink:#ff8fb1;--txt:#5b4352;--sub:#97808f;--red:#e0577a;--cyan:#6fd3c4;--purple:#b99af0;--green:#3a9468}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -97,6 +97,46 @@ input.name:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ffe1ec}
 textarea{width:100%;height:90px;background:#fff8fb;color:var(--ink);border:2px solid var(--line);border-radius:12px;font-size:12px}
 .foot{color:var(--sub);font-size:12px;line-height:1.7;text-align:center;margin-top:16px}
 .foot a{color:var(--gold)}
+
+.btnrow{flex-wrap:wrap}
+.sbtn{min-height:44px}
+.sbtn.assess{background:#7fb7f0;border-color:#5a98d8;color:#fff}.sbtn.deduce{background:#ffd98a;border-color:#e8b54e;color:#6b4510}.sbtn.sep{background:#ff9a8a;border-color:#e0705f;color:#fff}
+.sbtn.next{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff8fb1;animation:nudge 1.2s infinite}
+@keyframes nudge{50%{transform:translateY(-2px)}}
+.ghost{min-height:44px;padding:10px}
+.topbtn{min-height:40px}
+.isl{padding:8px 12px;min-height:36px;font-size:14px}
+.cls{width:100%;text-align:left;font-family:inherit;color:var(--ink);font-size:inherit}
+.diffc ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.55}
+.lvbadge{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff}
+.lv-low{background:#7fcfa2}.lv-mid{background:#7fb7f0}.lv-high{background:#c39be6}
+b.tierh{color:#fff;padding:2px 10px;border-radius:999px;font-size:13px}
+.locked{color:#b9a3b2;font-size:14px}
+.pathline{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--sub);font-weight:700;margin:4px 0 10px}
+.pathline span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--ink)}
+.pathbar{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.pchip{background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;color:#a8949f;font-size:14px}
+.pchip.on{border-color:var(--pink);color:var(--gold);font-weight:700}.pchip.done{border-color:#7fcfa2;color:var(--green)}
+.parr{color:#d5c0cb}
+.sitehint{margin-top:10px;padding-top:8px;border-top:1.5px dashed #ecd5e1;font-size:14px;line-height:1.6;color:var(--ink)}
+.vit{font-size:14px;color:var(--ink);background:#fff5f8;border-radius:10px;padding:6px 8px;margin:4px 0 6px}
+.muted{color:var(--sub)}
+.guide{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.guide span{font-size:13px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;color:#a8949f;background:#fff}
+.guide span.done{border-color:#7fcfa2;color:var(--green)}.guide span.now{border-color:var(--pink);color:#fff;background:var(--pink);font-weight:700}
+.tipline{background:#fff7e6;border:2px dashed #ffd98a;border-radius:14px;padding:8px 12px;font-size:15px;line-height:1.5;margin:6px 0}
+.dosenote{font-size:15px;color:var(--sub);margin:4px 0 8px}
+.choices button.go{border-color:#ffb3cb;box-shadow:0 3px 0 #ffd6e3;min-height:56px}
+.choices button{min-height:48px}
+.turnsum ul{margin:4px 0 0;padding-left:18px;font-size:15px;line-height:1.6}
+.turnsum li.e{color:var(--red)}.turnsum li.g{color:var(--green)}.turnsum li.y{color:#b8621a}
+.turnsum{background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.loghead{font-size:13px;color:var(--sub);margin-bottom:4px}
+.suspects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.suspects button{min-height:56px;background:#fff;border:2.5px solid #ffd98a;border-radius:14px;padding:8px;font-family:inherit;font-size:16px;color:var(--ink);box-shadow:0 3px 0 #ffeec7}
+.suspects button small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+.card{font-family:inherit}
+#ring{cursor:pointer}
 </style>
 </head>
 <body>
@@ -115,7 +155,7 @@ textarea{width:100%;height:90px;background:#fff8fb;color:var(--ink);border:2px s
   <button class="ghost" id="btnContinue" style="display:none">繼續上次的冒險</button>
   <button class="ghost" id="btnTransfer">存檔轉移（換瀏覽器接著玩）</button>
   <button class="ghost" id="btnReset" style="display:none">刪除紀錄，重新開始</button>
-  <div class="foot">逐科闖關・感染科 5 區 8 戰・最終 Boss 敗血症｜教學用可愛風 RPG</div>
+  <div class="foot">感染科 5 區 8 戰・低中高三級學習路線・最終 Boss 敗血症｜教學用可愛風 RPG</div>
 </section>
 
 <!-- 取名 -->
@@ -129,19 +169,29 @@ textarea{width:100%;height:90px;background:#fff8fb;color:var(--ink);border:2px s
 <section class="screen" id="sClass">
   <div class="box"><div class="who">感染科主任：</div>選一個職業吧。每個職業的技能每場戰鬥可用一次。</div>
   <div id="clsList"></div>
-  <button class="big" id="btnGo" disabled>出航！</button>
+  <button class="big" id="btnGo" disabled>下一步：選難度</button>
+</section>
+
+<!-- 難度（學習路線） -->
+<section class="screen" id="sDiff">
+  <div class="box"><div class="who">感染科主任：</div>感染科的學習路線分成三級，一級接一級，把發燒處理、找病原、選藥到抗藥性和敗血症串成一條線。第一次來建議從低級開始。</div>
+  <div class="pathline"><span>1 低級</span>→<span>2 中級</span>→<span>3 高級</span></div>
+  <div id="diffList"></div>
+  <button class="big" id="btnDiffGo" disabled>出航！</button>
 </section>
 
 <!-- 地圖 -->
 <section class="screen" id="sMap">
   <div class="box"><div class="who">感染科主任：</div><span id="mapMsg"></span></div>
   <div class="depts" id="depts"></div>
-  <div class="shards"><span>感染科通關碎片</span><span id="shards"></span></div>
+  <div class="pathbar" id="pathBar"></div>
+  <div class="shards"><span>本級通關碎片</span><span id="shards"></span></div>
   <div class="mapwrap"><canvas class="px" id="cvMap" data-w="160" data-h="200" width="160" height="200"></canvas><div id="islBtns"></div></div>
   <div class="status">
     <div class="row"><canvas id="cvAvatar" data-w="16" data-h="16" width="16" height="16"></canvas>
       <div style="flex:1"><div style="font-weight:700" id="stName"></div><div style="color:var(--gold);font-size:14px" id="stLv"></div></div></div>
     <div class="bar exp"><i id="stExp"></i></div>
+    <div class="btnrow"><button class="sbtn" id="btnDiffChange">🎚️ 更改難度</button><button class="sbtn" id="btnFiles">🔎 嫌犯檔案</button></div>
     <div class="meter">抗藥性壓力（滿 100 會誕生超級細菌）<span id="stResTxt"></span></div>
     <div class="bar purple"><i id="stRes"></i></div>
     <div style="color:var(--sub);font-size:13px;margin-top:8px">病原圖鑑（點卡片看重點）</div>
@@ -167,10 +217,10 @@ textarea{width:100%;height:90px;background:#fff8fb;color:var(--ink);border:2px s
   <div class="bar cyan"><i id="bPBar"></i></div>
   <div class="meter">抗藥性壓力 <span id="bResTxt"></span></div>
   <div class="bar purple"><i id="bResBar"></i></div>
-  <div class="btnrow"><button class="sbtn skill" id="btnSkill"></button><button class="sbtn cult" id="btnCulture">🧫 送培養</button></div>
+  <div class="btnrow" id="freeBtns"></div>
   <div class="box intel" id="intel"></div>
-  <div class="box"><div id="log"></div></div>
   <div id="actArea"></div>
+  <div class="box"><div class="loghead">戰鬥紀錄</div><div id="log"></div></div>
 </section>
 
 <!-- 結局 -->
@@ -178,12 +228,16 @@ textarea{width:100%;height:90px;background:#fff8fb;color:var(--ink);border:2px s
   <div class="title" style="font-size:34px">感染科 通關！</div>
   <canvas class="px" id="cvEnd" data-w="160" data-h="96" width="160" height="96" style="margin-top:10px"></canvas>
   <div class="box" style="margin-top:10px" id="endTxt"></div>
-  <button class="big" id="btnAgain">再玩一次</button>
+  <button class="big" id="btnNextLv" style="display:none">挑戰下一級</button>
+  <button class="ghost" id="btnAgain">刪除紀錄，從頭再玩</button>
 </section>
 
 <div class="foot">教學用途，非臨床處方依據。臨床用藥請依院內規範、最新指引與藥師建議。<br>
 參考：Meropenem、Cefazolin、Piperacillin/Tazobactam、Ceftriaxone 仿單腎功能劑量；
-<a href="https://pubmed.ncbi.nlm.nih.gov/30208454/" target="_blank" rel="noopener">MERINO 試驗（JAMA 2018;320:984-994）</a>。<br>Vancomycin 的 CrCl&lt;50 門檻為遊戲簡化，實務依 AUC／谷濃度監測。</div>
+<a href="https://pubmed.ncbi.nlm.nih.gov/30208454/" target="_blank" rel="noopener">MERINO 試驗（JAMA 2018;320:984-994）</a>；
+<a href="https://doi.org/10.1097/CCM.0000000000005337" target="_blank" rel="noopener">拯救敗血症運動指引 2021（Crit Care Med 2021;49:e1063）</a>；
+<a href="https://doi.org/10.1097/CCM.0000000000006022" target="_blank" rel="noopener">ICU 新發燒評估指引（Crit Care Med 2023;51:1570）</a>；
+<a href="https://doi.org/10.7326/M19-1696" target="_blank" rel="noopener">FABLED：給抗生素後血液培養敏感度 52.9%（Ann Intern Med 2019;171:547）</a>。<br>Vancomycin 的 CrCl&lt;50 門檻為遊戲簡化，實務依 AUC／谷濃度監測。</div>
 </div></div>
 
 <div class="overlay" id="ov"><div class="modal" id="ovBody"></div></div>
@@ -284,18 +338,155 @@ const CLASSES = {
   ipc:  { id:'ipc',  name:'感控師',     hp:100, skill:'抗生素管理', desc:'抗藥性壓力 −20' },
 };
 
+
+// ===== 三級學習路線（低→中→高），一條線貫穿感染科 =====
+const DIFFS = {
+  low:  { id:'low',  name:'低級', topic:'抗生素基本知識＋發燒的第一步',
+          rules:['畫面會提示發燒處置的下一步','推理病原時會顯示每隻嫌犯的染色特徵，可以猜兩次','劑量自動依腎功能設定，專心選對藥','隨時可以打開「抗生素小抄」','細菌攻擊力較低、抗藥性壓力減半'],
+          autoDose:true, atkMul:.75, rpMul:.5, cheat:true, guide:true, guesses:2, hintSuspects:true },
+  mid:  { id:'mid',  name:'中級', topic:'抗生素治療與細菌感染的關係',
+          rules:['不再提示下一步，小抄關閉','推理病原只能猜一次','依 CrCl 自己決定劑量：要減量或不需減量都要判斷','送培養後依藥敏降階到最窄有效的藥'],
+          atkMul:1, rpMul:1, guesses:1 },
+  high: { id:'high', name:'高級', topic:'抗藥性與敗血症處理',
+          rules:['給抗生素前要先送培養（先給藥會讓血液培養陽性率下降）','用錯藥也會篩選出抗藥菌：抗藥性壓力 +10','抗藥性壓力 ×1.5、細菌攻擊 +2','魔王是敗血性休克：要輸液、升壓劑，並搶時間給對藥'],
+          atkAdd:2, rpMul:1.5, missRp:10, cultureFirst:true, shock:true, bossDelay:15, guesses:1 },
+};
+const DIFF_ORDER = ['low','mid','high'];
+const diffOf = c => DIFFS[(c&&c.diff)||'mid'] || DIFFS.mid;
+
+// 嫌犯（各部位常見菌種）
+const SUSPECTS = {
+  saureus:{ name:'金黃色葡萄球菌', gram:'陽性球菌，成串如葡萄' },
+  gas:    { name:'A 群鏈球菌', gram:'陽性球菌，排成長鏈' },
+  ecoli:  { name:'大腸桿菌', gram:'陰性桿菌，氧化酶陰性' },
+  kleb:   { name:'克雷伯氏肺炎桿菌', gram:'陰性桿菌，莢膜明顯' },
+  efae:   { name:'腸球菌', gram:'陽性球菌，成雙或短鏈' },
+  spn:    { name:'肺炎鏈球菌', gram:'陽性雙球菌，呈矛頭狀' },
+  hflu:   { name:'流感嗜血桿菌', gram:'陰性小桿菌' },
+  myco:   { name:'肺炎黴漿菌', gram:'沒有細胞壁，革蘭氏染色看不到' },
+  pae:    { name:'綠膿桿菌', gram:'陰性桿菌，氧化酶陽性' },
+  cdiff:  { name:'困難梭菌', gram:'產芽孢的厭氧陽性桿菌，靠毒素致病' },
+  bfrag:  { name:'脆弱擬桿菌', gram:'厭氧陰性桿菌' },
+};
+// 各器官系統常見菌種（嫌犯檔案）
+const SITES = [
+  { id:'skin',  name:'皮膚軟組織', list:'化膿性（膿瘍、癤）：金黃色葡萄球菌（含 MRSA）。不化膿的蜂窩性組織炎：A 群等 β 溶血性鏈球菌。' },
+  { id:'uro',   name:'泌尿道', list:'大腸桿菌最常見，其次是克雷伯氏菌、Proteus 等腸道陰性桿菌。導尿管相關或複雜性感染，還要想到腸球菌、綠膿桿菌和念珠菌。' },
+  { id:'lung',  name:'呼吸道', list:'社區型肺炎：肺炎鏈球菌最常見，另有流感嗜血桿菌、黴漿菌等非典型菌和病毒。院內或呼吸器相關肺炎：綠膿桿菌、金黃色葡萄球菌（含 MRSA）、克雷伯氏菌、不動桿菌。' },
+  { id:'abd',   name:'腹腔與腸道', list:'腹腔感染：大腸桿菌等腸道陰性桿菌加上厭氧菌（脆弱擬桿菌），有時有腸球菌。用過抗生素後水瀉：困難梭菌。' },
+  { id:'cns',   name:'中樞神經（成人細菌性腦膜炎）', list:'肺炎鏈球菌、腦膜炎雙球菌；50 歲以上或免疫力低下還要涵蓋李斯特菌。（下一科預告，本關沒有這區）' },
+  { id:'blood', name:'血流與導管', list:'導管相關血流感染：凝固酶陰性葡萄球菌、金黃色葡萄球菌、腸道陰性桿菌、念珠菌。敗血症最常見的來源是肺、泌尿道和腹腔。' },
+];
+const ISLAND_SITE = ['skin','uro','lung','abd','blood'];
+
+const DRUG_SPEC = {
+  ampicillin:'鏈球菌、糞腸球菌、李斯特菌；部分大腸桿菌（常抗藥）。會被青黴素酶分解，金黃色葡萄球菌多半無效',
+  cefazolin:'MSSA、鏈球菌；部分社區型大腸桿菌與克雷伯氏菌。打不到 MRSA、腸球菌、綠膿桿菌',
+  ceftriaxone:'肺炎鏈球菌等鏈球菌、多數社區型腸道陰性桿菌。打不到 MRSA、腸球菌、綠膿桿菌；ESBL 菌會抗藥',
+  vancomycin:'革蘭氏陽性菌，含 MRSA 與多數腸球菌。對陰性菌無效；靜脈注射到不了腸道',
+  piptazo:'廣效：陽性菌（MRSA 除外）、陰性菌含綠膿桿菌、厭氧菌',
+  meropenem:'最廣效之一：陰性菌含 ESBL 菌與綠膿桿菌、厭氧菌。打不到 MRSA；要留給抗藥菌',
+  vancoPO:'只用在困難梭菌腸炎（口服幾乎不吸收，留在腸道作用）',
+  fidaxomicin:'窄效，專打困難梭菌腸炎，復發比較少',
+  metronidazole:'厭氧菌（含困難梭菌，但已不是首選）',
+};
+Object.entries(DRUG_SPEC).forEach(([k,v])=>{ DRUGS[k].spec=v; });
+
+const MONSTER_EXTRA = {
+  mssa:{ site:'skin', answer:'saureus', suspects:['saureus','gas','ecoli','pae'],
+    vitals:{ t:38.4, hr:96, bp:'128/76', rr:18 },
+    basic:'化膿的皮膚感染（膿瘍）最常見的是金黃色葡萄球菌；染色是陽性球菌成串如葡萄。對青黴素酶敏感的 MSSA 用第一代頭孢（Cefazolin）就打得到。',
+    resist:'大部分金黃色葡萄球菌會產生青黴素酶（β-lactamase），所以 Penicillin、Ampicillin 無效；Cefazolin 不怕這種酶。' },
+  mrsa:{ site:'skin', answer:'saureus', suspects:['saureus','gas','ecoli','pae'],
+    mysteryIntro:'又一位傷口流膿的病人……這次的對手看起來更硬。',
+    vitals:{ t:38.6, hr:104, bp:'118/70', rr:20 },
+    basic:'有 MRSA 帶菌紀錄、住護理之家的病人化膿，要想到 MRSA。MRSA 對幾乎所有 β-lactam 都抗藥，要用 Vancomycin。',
+    resist:'MRSA 帶有 mecA 基因，會做出 PBP2a，β-lactam 抓不住它，所以整類都無效。接觸隔離和手部衛生可以減少傳播。' },
+  ecoli:{ site:'uro', answer:'ecoli', suspects:['ecoli','efae','saureus','spn'],
+    vitals:{ t:39.2, hr:108, bp:'112/68', rr:20 },
+    basic:'泌尿道感染最常見的是大腸桿菌；染色是陰性桿菌。社區型腎盂腎炎可以用第三代頭孢（Ceftriaxone）。',
+    resist:'大腸桿菌可能帶 ESBL 酶，會分解第三代頭孢。不必要的廣效藥會篩選出這種抗藥菌，所以培養回來就要降階。' },
+  efaecalis:{ site:'uro', answer:'efae', suspects:['efae','ecoli','saureus','pae'],
+    vitals:{ t:38.5, hr:98, bp:'124/72', rr:18 },
+    basic:'導尿管相關的泌尿道感染，除了大腸桿菌，還要想到腸球菌；染色是陽性球菌成雙或短鏈。所有頭孢菌素都打不到它，首選 Ampicillin。',
+    resist:'腸球菌的 PBP 和頭孢菌素結合力很低，屬於天生抗藥。Vancomycin 用太多會篩選出抗萬古黴素腸球菌（VRE）。' },
+  spneumo:{ site:'lung', answer:'spn', suspects:['spn','hflu','myco','saureus'],
+    vitals:{ t:39.4, hr:112, bp:'116/70', rr:24, spo2:92 },
+    basic:'社區型肺炎最常見的細菌是肺炎鏈球菌；染色是陽性雙球菌呈矛頭狀。',
+    resist:'肺炎鏈球菌對 Penicillin 的抗藥是靠改變 PBP，不是靠 β-lactamase，所以加 Tazobactam 這類抑制劑沒有幫助。' },
+  pseudo:{ site:'lung', answer:'pae', suspects:['pae','ecoli','spn','myco'],
+    whyNot:{ ecoli:'大腸桿菌是氧化酶陰性；氧化酶陽性的陰性桿菌，要想到綠膿桿菌。' },
+    vitals:{ t:38.9, hr:118, bp:'104/62', rr:26, spo2:90 },
+    basic:'住院、用呼吸器的肺炎，要想到綠膿桿菌；染色是陰性桿菌、氧化酶陽性。只有特定的藥（如 Pip/Tazo、Meropenem）打得到。',
+    resist:'綠膿桿菌外膜通透性低、有外排幫浦，天生就抗很多藥，治療中也可能再產生抗藥性，要依藥敏調整。' },
+  cdiff:{ site:'abd', answer:'cdiff', suspects:['cdiff','ecoli','bfrag','saureus'],
+    vitals:{ t:38.3, hr:102, bp:'110/66', rr:18 },
+    basic:'用過抗生素後一天水瀉好幾次，要想到困難梭菌。治療是口服 Fidaxomicin 或口服 Vancomycin，不是再加一種全身性抗生素。',
+    resist:'困難梭菌的芽孢不怕酒精乾洗手：照護時要接觸隔離、用肥皂和水洗手。減少不必要的抗生素是最好的預防。' },
+  esbl:{ site:'blood', answer:'kleb', suspects:['kleb','spn','saureus','cdiff'],
+    mysteryIntro:'寒顫高燒、血壓下滑、乳酸上升……有細菌衝進血流，化身敗血症魔王！',
+    vitals:{ t:39.6, hr:128, bp:'82/46', rr:28, lactate:4.6, shock:true },
+    basic:'發燒加上血壓下降、乳酸上升，是敗血症的警訊：越早給有效的抗生素越好。最近住院又用過 Ceftriaxone，要想到抗藥的陰性桿菌。',
+    resist:'ESBL 會分解第三代頭孢，嚴重感染以 Carbapenem 為主；但 Carbapenem 用太多會篩選出抗碳青黴烯腸道菌（CRE），培養回來仍要重新評估。' },
+};
+MONSTERS.forEach(m=>Object.assign(m, MONSTER_EXTRA[m.id]||{}));
+
+function normCamp(camp){ if(!camp) return camp;
+  camp.diff = camp.diff || 'mid'; camp.prog = camp.prog || {}; camp.grad = camp.grad || []; camp.seen = camp.seen || [];
+  camp.dex = camp.dex || camp.cleared.slice();
+  if (camp.cleared.length===MONSTERS.length && !camp.grad.includes(camp.diff)) camp.grad.push(camp.diff);
+  return camp; }
+function beatenAt(camp,L){ return L===camp.diff ? camp.cleared : ((camp.prog||{})[L]||[]); }
+function switchDiff(camp,L){ if(!DIFFS[L]||L===camp.diff) return; camp.prog[camp.diff]=camp.cleared.slice(); camp.diff=L; camp.cleared=(camp.prog[L]||[]).slice(); }
+function nextDiff(camp){ return DIFF_ORDER[DIFF_ORDER.indexOf(camp.diff)+1]||null; }
+function advanceDiff(camp){ const n=nextDiff(camp); if(!n) return null; switchDiff(camp,n); camp.resist=0; return n; }
+
+// 免費動作：發燒評估、推理病原、退燒藥、敗血症處置
+function assess(b, camp){
+  if (b.assessed) return { ok:false, msg:'已經評估過了。' };
+  b.assessed = true; const v=b.m.vitals||{};
+  let msg='完成發燒評估：量生命徵象、問病史、做身體檢查，找到感染部位了。';
+  if (diffOf(camp).shock){
+    msg += v.shock ? `收縮壓 ${v.bp.split('/')[0]}、乳酸 ${v.lactate}：敗血性休克！要盡快（最好 1 小時內）給抗生素，並開始輸液。`
+                   : '目前沒有休克：先完成評估和培養，再給經驗性抗生素（疑似敗血症但沒休克，指引建議 3 小時內）。';
+  }
+  return { ok:true, msg }; }
+function deduce(b, camp, sid){
+  if (!b.assessed) return { ok:false, msg:'先做發燒評估，才知道感染部位和染色結果。' };
+  if (b.identified) return { ok:false, msg:'病原已經確認了。' };
+  if (b.guessLeft<=0) return { ok:false, msg:'推理機會用完了，等培養報告吧。' };
+  b.guessLeft--;
+  const m=b.m, S=SUSPECTS[sid], A=SUSPECTS[m.answer];
+  if (sid===m.answer){ b.identified=true; b.deduceBonus=true;
+    return { ok:true, correct:true, msg:`推理正確！${SITES.find(s=>s.id===m.site).name}感染＋「${A.gram}」＝${A.name}。下一次有效給藥 ×1.25！` }; }
+  const why=(m.whyNot||{})[sid] || `${S.name} 的染色是「${S.gram}」，和這次看到的「${A.gram}」不符。`;
+  return { ok:true, correct:false, msg:`推理錯誤：${why}${b.guessLeft>0?'還可以再猜一次。':''}` }; }
+function antipyretic(b){
+  if (b.antipyr) return { ok:false, msg:'已經給過退燒藥了。' };
+  b.antipyr = true;
+  return { ok:true, msg:'給了 Acetaminophen：病人比較舒服，但退燒不等於治療。發燒的原因還是要找，感染還是要靠對的抗生素（ICU 研究顯示退燒藥不會改善預後）。' }; }
+function sepsisAct(b, kind){
+  if (!b.shock) return { ok:false, msg:'這位病人沒有休克。' };
+  if (kind==='fluids'){ if (b.shock.fluids) return { ok:false, msg:'已經給過輸液了。' };
+    b.shock.fluids=true; return { ok:true, msg:'敗血性低灌流：3 小時內給至少 30 mL/kg 晶體輸液。休克造成的傷害減半。' }; }
+  if (!b.shock.fluids) return { ok:false, msg:'先給輸液，評估後血壓仍低再加升壓劑。' };
+  if (b.shock.pressor) return { ok:false, msg:'升壓劑已經在用了。' };
+  b.shock.pressor=true; return { ok:true, msg:'輸液後 MAP 仍低於 65：開始首選升壓劑 Norepinephrine，目標 MAP ≥65 mmHg。休克傷害解除。' }; }
+
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 
-function newCampaign(cls, name, seed){
-  return { name:name||'勇者', cls, level:1, exp:0, resist:0, cleared:[], seed:seed ?? (Date.now()%100000) };
+function newCampaign(cls, name, seed, diff){
+  return { name:name||'勇者', cls, level:1, exp:0, resist:0, cleared:[], seed:seed ?? (Date.now()%100000), diff:diff||'mid', prog:{}, grad:[], dex:[], seen:[] };
 }
 function maxHp(camp){ return CLASSES[camp.cls].hp + 10*(camp.level-1); }
 
 function startBattle(camp, idx){
-  const m = MONSTERS[idx];
-  return { idx, m, mhp:m.hp, mmax:m.hp, atk:m.atk, php:maxHp(camp), pmax:maxHp(camp),
+  const m = MONSTERS[idx], dz = diffOf(camp);
+  return { idx, m, mhp:m.hp, mmax:m.hp, atk:Math.round(m.atk*(dz.atkMul||1))+(dz.atkAdd||0), php:maxHp(camp), pmax:maxHp(camp),
     turn:1, cultureLeft:null, revealed:false, skillUsed:false, autoDose:false,
-    resistStart:camp.resist, rng:mulberry32((camp.seed+idx*977)>>>0), over:false, result:null, history:[], accum:0 };
+    resistStart:camp.resist, rng:mulberry32((camp.seed+idx*977)>>>0), over:false, result:null, history:[], accum:0,
+    assessed:false, identified:false, guessLeft:dz.guesses||1, deduceBonus:false, dosed:false, antipyr:false,
+    shock:(dz.shock&&m.boss)?{fluids:false,pressor:false}:null };
 }
 
 function needsAdjust(drugId, crcl){ return crcl < DRUGS[drugId].adjustBelow; }
@@ -311,33 +502,38 @@ function useSkill(b, camp){
   if (b.skillUsed) return { ok:false, msg:'技能本場已用過。' };
   b.skillUsed = true;
   if (camp.cls==='np'){ b.php=Math.min(b.pmax,b.php+25); return {ok:true,msg:'臨床評估：及早處理生命徵象，病人穩定度 +25。'}; }
-  if (camp.cls==='pharm'){ b.autoDose=true; return {ok:true,msg:'劑量核對：藥師會替下一次給藥核對腎功能劑量。'}; }
+  if (camp.cls==='pharm'){ if (diffOf(camp).autoDose){ b.revealed=true; b.identified=true; b.cultureLeft=0; return {ok:true,msg:'藥師協助判讀：培養與藥敏報告立即回報，可以直接降階。'}; }
+    b.autoDose=true; return {ok:true,msg:'劑量核對：藥師會替下一次給藥核對腎功能劑量。'}; }
   camp.resist=Math.max(0,camp.resist-20); return {ok:true,msg:'抗生素管理：審查用藥，抗藥性壓力 −20。'};
 }
 
 // 給藥回合：a = { drug, adjust:boolean, timing:1.0~1.2 }
 function resolveTurn(b, camp, a){
-  const m=b.m, d=DRUGS[a.drug], ev=[];
+  const m=b.m, d=DRUGS[a.drug], ev=[], dz=diffOf(camp);
   const need = needsAdjust(a.drug, m.crcl);
   let adjust = a.adjust;
   if (b.autoDose){ adjust = need; b.autoDose=false;
     ev.push({t:'info', msg:`藥師核對：${d.name} ${need?'需要':'不需要'}依腎功能調整（CrCl ${m.crcl}）。${d.renal}`}); }
+  else if (dz.autoDose){ adjust = need; if(need) ev.push({t:'info', msg:`自動劑量：CrCl ${m.crcl}，${d.name} 已依腎功能調整。${d.renal}`}); }
   const cov = m.covered.includes(a.drug);
   const partial = (m.partial||[]).includes(a.drug);
-  let dmg=0, tox=0; const notes=[]; let outcome;
+  let dmg=0, tox=0; const notes=[]; let outcome; let rpFixed=0;
+  if (!b.dosed){ b.dosed=true; if (dz.cultureFirst && b.cultureLeft===null && !b.revealed){ rpFixed+=10; notes.push('還沒送培養就先給抗生素：之後再抽的血液培養陽性率會明顯下降（FABLED 研究），可能找不到菌、無法降階。抗藥性壓力 +10。'); } }
   if (!cov && !partial){
     outcome='miss'; b.atk+=4;
     notes.push(`${d.name} 不涵蓋${m.org}，細菌繼續增生（攻擊力 +4）。`);
     const mn=(m.missNotes||{})[a.drug]||m.missDefault; if(mn) notes.push(mn);
-    if (m.boss){ tox+=10; notes.push('敗血症分秒必爭：有效抗生素每延遲一回合，病人額外 −10。'); }
+    if (dz.missRp){ rpFixed+=dz.missRp; notes.push(`無效的抗生素仍會殺掉身上其他敏感的菌，替抗藥菌騰出空間：抗藥性壓力 +${dz.missRp}。`); }
+    if (m.boss){ const bd=dz.bossDelay||10; tox+=bd; notes.push(`敗血症分秒必爭：有效抗生素每延遲一回合，病人額外 −${bd}。`); }
   } else {
     let mult=1;
     if (partial){ mult*=0.4; outcome='partial'; notes.push((m.partialNotes||{})[a.drug]||'體外雖敏感，但 MERINO 試驗顯示此情境療效較差，效果大打折扣。');
-      if (m.boss){ tox+=10; notes.push('敗血症分秒必爭：療效不足的每一回合，病人額外 −10。'); } }
+      if (m.boss){ const bd=dz.bossDelay||10; tox+=bd; notes.push(`敗血症分秒必爭：療效不足的每一回合，病人額外 −${bd}。`); } }
     if (adjust && !need){ mult*=0.3; b.atk+=3; notes.push(`${d.name} 在 CrCl ${m.crcl} 不需減量，減量造成血中濃度不足，細菌趁機增生（攻擊力 +3）。`); outcome=outcome||'under'; }
     if (!adjust && need){ b.accum++; tox = 15*b.accum; notes.push(`CrCl ${m.crcl} 未調整 ${d.name}，藥物在體內蓄積（第 ${b.accum} 層）造成毒性，病人 −${tox}。`); outcome=outcome||'overdose'; }
     const precise = b.revealed && isBest(m,a.drug);
     if (precise){ mult*=1.5; notes.push('依培養結果降階到最窄有效藥物：精準打擊 ×1.5！'); }
+    if (b.deduceBonus){ mult*=1.25; b.deduceBonus=false; notes.push('推理正確、鎖定病原：這一擊 ×1.25！'); }
     outcome = outcome || (precise?'precise':'hit');
     dmg = Math.round(30*mult*(a.timing||1)*(1+0.03*(camp.level-1)));
   }
@@ -346,6 +542,7 @@ function resolveTurn(b, camp, a){
   if (b.revealed){ if (cov||partial){ const diff=d.rank-bestRank(m); if(diff>0){ rp=diff*20; waste=true; notes.push(`已知可用更窄的 ${bestName(m)}，仍用 ${d.name}：抗藥性壓力 +${rp}。`);} } }
   else if (d.rank>=3){ rp=(d.rank-2)*5;
     if (b.turn>2){ rp+=10; waste=true; notes.push(b.cultureLeft===null?'沒有送培養，無法依結果降階，廣效藥一直用下去：抗藥性壓力額外 +10。':'培養尚未回報，廣效藥持續使用中：抗藥性壓力額外 +10。'); } }
+  rp=Math.round(rp*(dz.rpMul||1))+rpFixed;
   camp.resist=Math.min(100,camp.resist+rp);
 
   b.mhp=Math.max(0,b.mhp-dmg); b.php=Math.max(0,b.php-tox);
@@ -359,9 +556,10 @@ function resolveTurn(b, camp, a){
   const hit = b.atk + Math.floor(b.rng()*5);
   b.php=Math.max(0,b.php-hit);
   ev.push({t:'monster', dmg:hit});
+  if (b.shock && b.php>0){ const sd=8-(b.shock.fluids?4:0)-(b.shock.pressor?4:0); if(sd>0){ b.php=Math.max(0,b.php-sd); ev.push({t:'shock',dmg:sd}); } }
   if (b.php<=0){ b.over=true; b.result='lose'; ev.push({t:'end',result:'lose'}); return ev; }
   // 培養倒數
-  if (b.cultureLeft!==null && !b.revealed){ b.cultureLeft--; if(b.cultureLeft<=0){ b.revealed=true; ev.push({t:'culture'}); } }
+  if (b.cultureLeft!==null && !b.revealed){ b.cultureLeft--; if(b.cultureLeft<=0){ b.revealed=true; b.identified=true; ev.push({t:'culture'}); } }
   b.turn++;
   if (b.turn>12){ b.over=true; b.result='lose'; ev.push({t:'end',result:'timeout'}); }
   return ev;
@@ -373,12 +571,15 @@ function finishBattle(b, camp){
     const clean = b.history.every(h=>!h.waste); const dec = clean?15:0; camp.resist=Math.max(0,camp.resist-dec);
     camp.exp += b.m.boss?80:50;
     let up=false; while(camp.exp>=60*camp.level){ camp.exp-=60*camp.level; camp.level++; up=true; }
-    return { up, dec, clean };
+    camp.dex=camp.dex||[]; if (!camp.dex.includes(b.m.id)) camp.dex.push(b.m.id);
+    let grad=false; const L=camp.diff||'mid'; camp.grad=camp.grad||[];
+    if (camp.cleared.length===MONSTERS.length && !camp.grad.includes(L)){ camp.grad.push(L); grad=true; }
+    return { up, dec, clean, grad };
   } else if (b.result==='resist'){ camp.resist=Math.max(0,b.resistStart-30); return { up:false, dec:0, audit:true }; }
   else { camp.resist=b.resistStart; return { up:false, dec:0 }; }
 }
 
-if (typeof module!=='undefined') module.exports={isBest,bestRank,bestName,DRUGS,DRUG_ORDER,MONSTERS,ISLANDS,CLASSES,newCampaign,startBattle,sendCulture,useSkill,resolveTurn,finishBattle,needsAdjust,mulberry32};
+if (typeof module!=='undefined') module.exports={DIFFS,DIFF_ORDER,diffOf,SUSPECTS,SITES,normCamp,beatenAt,switchDiff,nextDiff,advanceDiff,assess,deduce,antipyretic,sepsisAct,isBest,bestRank,bestName,DRUGS,DRUG_ORDER,MONSTERS,ISLANDS,CLASSES,newCampaign,startBattle,sendCulture,useSkill,resolveTurn,finishBattle,needsAdjust,mulberry32};
 
 </script>
 <script>
@@ -389,9 +590,9 @@ let camp=null, battle=null, selCls=null, phase='idle', curIdx=0, soundOn=false, 
 
 // ---------- 存檔 ----------
 function save(){ try{ window.claude?.hot?.snapshot?.(()=>({camp,firstBattleDone})); }catch(e){} try{ localStorage.setItem(SAVE_KEY, JSON.stringify({camp,firstBattleDone})); }catch(e){} }
-function load(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s&&s.camp){ camp=s.camp; firstBattleDone=!!s.firstBattleDone; return true;} }catch(e){} return false; }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s&&s.camp){ camp=normCamp(s.camp); firstBattleDone=!!s.firstBattleDone; return true;} }catch(e){} return false; }
 function exportCode(){ return btoa(unescape(encodeURIComponent(JSON.stringify({camp,firstBattleDone})))); }
-function importCode(c){ try{ const s=JSON.parse(decodeURIComponent(escape(atob(c.trim())))); if(s.camp&&s.camp.cls){ camp=s.camp; firstBattleDone=!!s.firstBattleDone; save(); return true;} }catch(e){} return false; }
+function importCode(c){ try{ const s=JSON.parse(decodeURIComponent(escape(atob(c.trim())))); if(s.camp&&s.camp.cls){ camp=normCamp(s.camp); firstBattleDone=!!s.firstBattleDone; save(); return true;} }catch(e){} return false; }
 
 // ---------- 音效（Web Audio，柔和音色） ----------
 let actx=null;
@@ -652,7 +853,7 @@ function drawMap(t){ const ctx=C2($('cvMap'));
     if(i===3){ rr(ctx,x-10,y-4,20,8,2.5,'#fff','#e3cfdb',.5); rr(ctx,x-4,y-4,14,8,2.5,'#ffe3b5'); }
     if(i===4){ rr(ctx,x-8,y-6,16,9,2.5,'#fff','#e3cfdb',.5); rr(ctx,x-3,y-6,11,9,2.5,'#ffc4d4'); heart(ctx,x+2.5,y-1.5,1.5,'#ff7fa8'); line(ctx,[[x+11,y-8],[x+11,y+6]],'#cdbdcc',.6); rr(ctx,x+9,y-9,4,5,1.2,'#ffe0ea','#e0809f',.4); }
     if(!islandOpen(i)){ rr(ctx,x0,y0,w,h,6,'rgba(226,214,230,.88)'); rr(ctx,x-3.5,y-2,7,6,1.6,'#fff','#b9a3b2',.6); ctx.beginPath(); ctx.arc(x,y-2,2.3,Math.PI,0); ctx.strokeStyle='#b9a3b2'; ctx.lineWidth=.8; ctx.stroke(); heart(ctx,x,y+.8,1,'#d9b8c8'); }
-    else if(!camp||!islandDone(i)){ drawMonster(ctx,MONSTERS.find(m=>m.island===i&&!(camp&&camp.cleared.includes(m.id)))?.id||'mssa',x+12,y+3,t,false,.5); }
+    else if(!camp||!islandDone(i)){ drawMystery(ctx,MONSTERS.find(m=>m.island===i&&!(camp&&camp.cleared.includes(m.id)))?.id||'mssa',x+12,y+3,t,.5); }
     else { star(ctx,x+12,y+2,3.2,'#ffd979','#c79a35'); } });
   if(camp){ const i=currentIsland(); const [x,y]=ISL_POS[i]; drawHero(ctx,x-12,y+12+Math.sin(t/250),camp.cls,false,.85,t); } }
 
@@ -673,36 +874,56 @@ function currentIsland(){ for(let i=0;i<ISLANDS.length;i++) if(!islandDone(i)) r
 // ---------- 畫面切換 ----------
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); }
 let tick=0; function loop(ts){ tick=ts; if($('sTitle').classList.contains('on')) drawTitle(ts); if($('sMap').classList.contains('on')) drawMap(ts);
-  if($('sIntro').classList.contains('on')) renderScene($('cvIntro'),MONSTERS[curIdx],ts,{});
-  if($('sBattle').classList.contains('on')&&battle) renderScene($('cvBattle'),battle.m,ts,anim);
+  if($('sIntro').classList.contains('on')) renderScene($('cvIntro'),MONSTERS[curIdx],ts,{known:false});
+  if($('sBattle').classList.contains('on')&&battle){ if(battle.identified&&!anim.known){ anim.known=true; anim.reveal=ts; } renderScene($('cvBattle'),battle.m,ts,anim); }
   if($('sEnd').classList.contains('on')){ const ctx=C2($('cvEnd')); drawBG(ctx,'skin',ts); drawConfetti(ctx,ts); drawMonster(ctx,'esbl',124,66,ts,true,.6); drawHero(ctx,72,82,camp.cls,false,1.4,ts); }
   requestAnimationFrame(loop); }
-let anim={heroDx:0,monDx:0,heroFlash:0,monFlash:0,monGone:false,shot:null};
+let anim={heroDx:0,monDx:0,heroFlash:0,monFlash:0,monGone:false,shot:null,known:false,reveal:0};
+let _off=null;
+function drawMystery(ctx,id,x,y,t,s){ const tr=ctx.getTransform(), W=ctx.canvas.width, H=ctx.canvas.height;
+  if(!_off) _off=document.createElement('canvas'); if(_off.width!==W||_off.height!==H){ _off.width=W; _off.height=H; }
+  const o=_off.getContext('2d'); o.setTransform(1,0,0,1,0,0); o.globalCompositeOperation='source-over'; o.clearRect(0,0,W,H); o.setTransform(tr); o.lineJoin='round'; o.lineCap='round';
+  drawMonster(o,id,x,y,t,false,s); o.setTransform(1,0,0,1,0,0); o.globalCompositeOperation='source-in'; o.fillStyle='#a593bf'; o.fillRect(0,0,W,H); o.globalCompositeOperation='source-over';
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=.9; ctx.drawImage(_off,0,0); ctx.restore();
+  ctx.save(); ctx.fillStyle='#fff'; ctx.font=`900 ${11*(s||1)}px sans-serif`; ctx.textAlign='center'; ctx.fillText('?',x,y+3*(s||1)+Math.sin(t/300)*1.4); ctx.restore(); }
 function renderScene(cv,m,t,a){ const ctx=C2(cv); drawBG(ctx,ISLANDS[m.island].theme,t);
   drawHero(ctx,38+(a.heroDx||0),78,camp?camp.cls:'np',(a.heroFlash||0)>t,1.3,t);
-  if(!a.monGone) drawMonster(ctx,m.id,118+(a.monDx||0),m.boss?60:63,t,(a.monFlash||0)>t,m.boss?1:1.1);
+  const mx=118+(a.monDx||0), my=m.boss?60:63, ms=m.boss?1:1.1;
+  if(!a.monGone){ if(a.known) drawMonster(ctx,m.id,mx,my,t,(a.monFlash||0)>t,ms); else drawMystery(ctx,m.id,mx,my,t,ms); }
+  if(a.reveal&&t-a.reveal<700) drawBurst(ctx,mx,my-2,(t-a.reveal)/700,'precise');
   if(a.shot){ const st=t-a.shot.t0, FL=260, sx=50, sy=64, ex=112, ey=m.boss?56:60;
     if(st>=0&&st<FL){ const p=st/FL, px=sx+(ex-sx)*p, py=sy+(ey-sy)*p-12*Math.sin(Math.PI*p), rot=Math.atan2((ey-sy)-12*Math.PI*Math.cos(Math.PI*p),ex-sx);
       a.shot.oral?drawPill(ctx,px,py,rot*.5,t):drawSyringe(ctx,px,py,rot); }
     else if(st>=FL&&st<FL+650) drawBurst(ctx,ex+4,ey,(st-FL)/650,a.shot.kind); } }
+const dz=()=>diffOf(camp);
+const dispName=()=>battle.identified?battle.m.name:'神秘病原';
 
-// ---------- 標題 / 取名 / 職業 ----------
+// ---------- 標題 / 取名 / 職業 / 難度 ----------
 $('btnStart').onclick=()=>{ SFX.tap(); show('sName'); $('inName').focus(); };
 $('btnContinue').onclick=()=>{ SFX.tap(); openMap(); };
 $('inName').oninput=e=>{ $('btnName').disabled=!e.target.value.trim(); };
+$('inName').onkeydown=e=>{ if(e.key==='Enter'&&e.target.value.trim()) $('btnName').click(); };
 $('btnName').onclick=()=>{ SFX.tap(); buildClassList(); show('sClass'); };
 function buildClassList(){ const box=$('clsList'); box.innerHTML='';
-  Object.values(CLASSES).forEach(c=>{ const d=document.createElement('div'); d.className='cls';
+  Object.values(CLASSES).forEach(c=>{ const d=document.createElement('button'); d.className='cls'; d.type='button';
     d.innerHTML=`<canvas data-w="24" data-h="24" width="192" height="192"></canvas><div><h4>${c.name}</h4><small>病人穩定度 ${c.hp}</small><p>技能：<b>${c.skill}</b>——${c.desc}</p></div>`;
     drawIcon(d.querySelector('canvas'),ctx=>drawHero(ctx,12,23,c.id,false,1,0));
     d.onclick=()=>{ SFX.tap(); selCls=c.id; box.querySelectorAll('.cls').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); $('btnGo').disabled=false; };
     box.appendChild(d); }); }
-$('btnGo').onclick=()=>{ SFX.win(); camp=newCampaign(selCls,$('inName').value.trim()); firstBattleDone=false; save(); openMap(); };
+let selDiff='low';
+$('btnGo').onclick=()=>{ SFX.tap(); buildDiffList(); show('sDiff'); };
+function diffCardsHTML(cur){ return DIFF_ORDER.map((k,i)=>{ const D=DIFFS[k];
+  return `<button type="button" class="cls diffc ${k===cur?'sel':''}" data-k="${k}"><div class="lvbadge lv-${k}">${i+1}</div><div><h4>${D.name}｜${D.topic}</h4><ul>${D.rules.map(r=>`<li>${r}</li>`).join('')}</ul></div></button>`; }).join(''); }
+function buildDiffList(){ $('diffList').innerHTML=diffCardsHTML(selDiff); $('btnDiffGo').disabled=false;
+  $('diffList').querySelectorAll('.diffc').forEach(b=>b.onclick=()=>{ SFX.tap(); selDiff=b.dataset.k; buildDiffList(); }); }
+$('btnDiffGo').onclick=()=>{ SFX.win(); camp=normCamp(newCampaign(selCls,$('inName').value.trim(),undefined,selDiff)); firstBattleDone=false; save(); openMap(); };
 
 // ---------- 地圖 ----------
-function openMap(){ show('sMap');
-  const ci=currentIsland(); const allDone=camp.cleared.length===MONSTERS.length;
-  $('mapMsg').textContent = allDone?`${camp.name}，感染科已經通關！下一科施工中，可以回任何一區複習。`:`${camp.name}，感染科「${ISLANDS[ci].name}」有細菌怪物作亂！從亮起來的病區開始，一路打到敗血症魔王。`;
+function openMap(){ normCamp(camp); show('sMap'); const D=dz();
+  const ci=currentIsland(); const allDone=camp.cleared.length===MONSTERS.length; const nx=nextDiff(camp);
+  $('mapMsg').textContent = allDone?`${camp.name}，${D.name}已經通關！${nx?`可以按下面的「更改難度」挑戰${DIFFS[nx].name}，或回任何一區複習。`:'整條學習路線都走完了，可以回任何一區複習。'}`
+    :`${camp.name}，現在是${D.name}：${D.topic}。點亮起來的「${ISLANDS[ci].name}」開始，一路打到敗血症魔王。`;
+  $('pathBar').innerHTML=DIFF_ORDER.map(k=>`<span class="pchip ${k===camp.diff?'on':''} ${camp.grad.includes(k)?'done':''}">${camp.grad.includes(k)?'✓ ':(k===camp.diff?'▶ ':'')}${DIFFS[k].name}</span>`).join('<span class="parr">→</span>');
   $('depts').innerHTML=DEPTS.map((d,i)=>`<button class="dept ${i===0?'on':''}" data-i="${i}">${i===0?'🦠 ':'🔒 '}${d}</button>`).join('');
   $('depts').querySelectorAll('.dept').forEach(b=>b.onclick=()=>{ if(b.dataset.i==='0') return; SFX.miss();
     modal(`<span class="tag">樓層導覽</span><h3>${DEPTS[b.dataset.i]}・尚未開放</h3><p>通關感染科後，下一科會用同樣的規則設計：怪物是該科的疾病，武器是該科的處置，選錯就會輸。</p><button class="big" onclick="closeModal()">知道了</button>`); });
@@ -710,102 +931,157 @@ function openMap(){ show('sMap');
   $('islBtns').innerHTML='';
   ISL_POS.forEach(([x,y],i)=>{ const b=document.createElement('button'); b.className='isl '+(islandDone(i)?'done':(islandOpen(i)?'open':''));
     b.style.left=(x/160*100)+'%'; b.style.top=((y+20)/200*100)+'%';
-    b.textContent=`${ISLANDS[i].letter} ${ISLANDS[i].name}`+(islandOpen(i)?(islandDone(i)?' ✓':''):'・上鎖');
+    b.textContent=`${ISLANDS[i].letter} ${ISLANDS[i].name}`+(islandOpen(i)?(islandDone(i)?' ✓':''):' 🔒');
     b.onclick=()=>{ if(!islandOpen(i)) { SFX.miss(); return; } SFX.tap(); openIntro(i); }; $('islBtns').appendChild(b); });
-  $('stName').textContent=`${camp.name}・${CLASSES[camp.cls].name}`; $('stLv').textContent=`Lv ${camp.level}　EXP ${camp.exp}/${60*camp.level}`;
+  $('stName').textContent=`${camp.name}・${CLASSES[camp.cls].name}`; $('stLv').textContent=`Lv ${camp.level}　EXP ${camp.exp}/${60*camp.level}　｜${D.name}`;
   $('stExp').style.width=(camp.exp/(60*camp.level)*100)+'%'; $('stRes').style.width=camp.resist+'%'; $('stResTxt').textContent=` ${camp.resist}/100`;
   drawIcon($('cvAvatar'),ctx=>drawHero(ctx,8,15.6,camp.cls,false,.68,0));
   const cards=$('cards'); cards.innerHTML='';
-  MONSTERS.forEach(m=>{ const got=camp.cleared.includes(m.id); const d=document.createElement('div'); d.className='card'+(got?' got':'');
+  MONSTERS.forEach(m=>{ const got=camp.dex.includes(m.id); const d=document.createElement('button'); d.type='button'; d.className='card'+(got?' got':'');
     d.innerHTML=`<canvas data-w="40" data-h="32" width="240" height="192"></canvas><div>${got?m.name:'？？？'}</div>`;
     drawIcon(d.querySelector('canvas'),ctx=>{ if(got) drawMonster(ctx,m.id,20,m.boss?19:17.5,0,false,m.boss?.6:.76); else { ell(ctx,20,16,9,9,'#f6edf2','#e2cfda',.8); ctx.fillStyle='#c9b3c1'; ctx.font='700 11px sans-serif'; ctx.textAlign='center'; ctx.fillText('?',20,20); } });
     d.onclick=()=>{ if(!got){ modal(`<span class="tag">病原圖鑑</span><h3>？？？</h3><p>打倒這隻病原菌後解鎖重點整理。</p><button class="big" onclick="closeModal()">知道了</button>`); return; }
-      modal(`<span class="tag">病原圖鑑</span><h3>${m.name}｜${m.org}</h3><p>${m.lesson}</p><button class="big" onclick="closeModal()">知道了</button>`); };
+      const tier=(k,title,txt)=>beatenAt(camp,k).includes(m.id)?`<p><b class="tierh lv-${k}">${title}</b><br>${txt}</p>`:`<p class="locked"><b>${title}</b>　🔒 在${DIFFS[k].name}打倒它後解鎖</p>`;
+      modal(`<span class="tag">病原圖鑑</span><h3>${m.name}｜${m.org}</h3><p style="color:var(--sub);font-size:14px">感染部位：${SITES.find(s=>s.id===m.site).name}</p>${tier('low','低級・基本知識',m.basic)}${tier('mid','中級・治療與降階',m.lesson)}${tier('high','高級・抗藥性',m.resist)}<button class="big" onclick="closeModal()">知道了</button>`); };
     cards.appendChild(d); });
   save(); }
+$('btnDiffChange').onclick=()=>{ modal(`<span class="tag">學習路線</span><h3>要切換到哪一級？</h3><p style="font-size:14px;color:var(--sub)">每一級的進度分開保存，切換後再切回來會接著原本的進度。</p><div id="mDiffs">${diffCardsHTML(camp.diff)}</div><button class="ghost" onclick="closeModal()">取消</button>`);
+  $('mDiffs').querySelectorAll('.diffc').forEach(b=>b.onclick=()=>{ SFX.tap(); switchDiff(camp,b.dataset.k); save(); closeModal(); openMap(); }); };
+$('btnFiles').onclick=()=>{ modal(`<span class="tag">嫌犯檔案</span><h3>各部位常見的感染菌種</h3><p style="font-size:14px;color:var(--sub)">先看感染部位，再配合革蘭氏染色，就能推理出最可能的病原。</p>${SITES.map(s=>`<p><b>${s.name}</b><br>${s.list}</p>`).join('')}<button class="big" onclick="closeModal()">知道了</button>`); };
 
 // ---------- 入島 ----------
+function introText(m){ return m.mysteryIntro || m.intro.split(m.name).join('？？？'); }
 function openIntro(island){ const list=MONSTERS.map((m,i)=>({m,i})).filter(o=>o.m.island===island);
-  const next=list.find(o=>!camp.cleared.includes(o.m.id))||list[list.length-1]; curIdx=next.i;
-  $('introTitle').textContent=`★ 感染科・${ISLANDS[island].name}${next.m.boss?'・最終 Boss':''}`;
-  $('introTxt').textContent=`${next.m.intro}（本區 ${list.findIndex(o=>o.i===curIdx)+1}／${list.length} 戰）`; show('sIntro'); }
+  const next=list.find(o=>!camp.cleared.includes(o.m.id))||list[list.length-1]; curIdx=next.i; const site=SITES.find(s=>s.id===ISLAND_SITE[island]);
+  $('introTitle').textContent=`★ ${ISLANDS[island].name}${next.m.boss?'・最終 Boss':''}（本區 ${list.findIndex(o=>o.i===curIdx)+1}／${list.length} 戰）`;
+  $('introTxt').innerHTML=`${introText(next.m)}<div class="sitehint"><b>🔎 這一區常見的嫌犯：</b>${site.list}</div>`; show('sIntro'); }
 $('btnDepart').onclick=()=>{ SFX.tap(); startFight(curIdx); };
 $('btnBackMap').onclick=()=>{ SFX.tap(); openMap(); };
 
 // ---------- 戰鬥 ----------
-function startFight(i){ battle=startBattle(camp,i); anim={heroDx:0,monDx:0,heroFlash:0,monFlash:0,monGone:false,shot:null};
-  $('log').innerHTML=''; show('sBattle'); updateBattleUI();
-  addLog(`<span class="y">${battle.m.name}</span>出現了！`); addLog(`「${battle.m.intro}」`,'s');
-  $('actArea').innerHTML=`<button class="big" id="btnFight">迎戰！</button>`;
-  $('btnFight').onclick=()=>{ SFX.tap(); if(!firstBattleDone) tutorial(0); else pickDrug(); }; }
-function updateBattleUI(){ const b=battle,m=b.m;
-  $('bMName').textContent=m.name; $('bMHp').textContent=`HP ${b.mhp}/${b.mmax}　攻擊 ${b.atk}`; $('bMBar').style.width=(b.mhp/b.mmax*100)+'%';
+function startFight(i){ battle=startBattle(camp,i); anim={heroDx:0,monDx:0,heroFlash:0,monFlash:0,monGone:false,shot:null,known:false,reveal:0};
+  $('log').innerHTML=''; show('sBattle');
+  addLog(`<span class="y">${battle.m.boss?battle.m.name:'神秘病原'}</span>出現了！`); addLog(`「${introText(battle.m)}」`,'s');
+  const go=()=>{ if(!camp.seen.includes(camp.diff)){ camp.seen.push(camp.diff); save(); diffIntro(); } else pickDrug(); };
+  if(!firstBattleDone) tutorial(0,go); else go(); updateBattleUI(); }
+function diffIntro(){ const D=dz(); modal(`<span class="tag">${D.name}規則</span><h3>${D.topic}</h3><ul>${D.rules.map(r=>`<li>${r}</li>`).join('')}</ul><button class="big" id="diOk">開始！</button>`); $('diOk').onclick=()=>{ SFX.tap(); closeModal(); pickDrug(); }; }
+function nextStep(b){ if(!b.assessed) return 'assess'; if(!b.identified&&b.guessLeft>0) return 'deduce'; if(b.cultureLeft===null&&!b.revealed) return 'culture'; if(b.shock&&!b.shock.fluids) return 'fluid'; if(b.shock&&!b.shock.pressor) return 'pressor'; return 'drug'; }
+function updateBattleUI(){ const b=battle,m=b.m,D=dz(),v=m.vitals||{};
+  $('bMName').textContent=b.identified?m.name:(m.boss?m.name+'（病原 ？？？）':'神秘病原 ？？？'); $('bMHp').textContent=`HP ${b.mhp}/${b.mmax}　攻擊 ${b.atk}`; $('bMBar').style.width=(b.mhp/b.mmax*100)+'%';
   $('bPName').textContent=`${camp.name}・${CLASSES[camp.cls].name} Lv ${camp.level}`; $('bPHp').textContent=`病人穩定度 ${b.php}/${b.pmax}`; $('bPBar').style.width=(b.php/b.pmax*100)+'%';
   $('bResTxt').textContent=`${camp.resist}/100`; $('bResBar').style.width=camp.resist+'%';
-  $('btnSkill').textContent=`✦ ${CLASSES[camp.cls].skill}`; $('btnSkill').disabled=b.skillUsed||b.over;
-  $('btnCulture').textContent=b.revealed?'🧫 培養已回報':(b.cultureLeft!==null?`🧫 培養中（剩 ${b.cultureLeft} 回合）`:'🧫 送培養');
-  $('btnCulture').disabled=b.cultureLeft!==null||b.revealed||b.over;
-  $('intel').innerHTML=`<div class="who" style="color:var(--gold);font-weight:700">病原情報</div>${m.clues.map(c=>'・'+c).join('<br>')}<br><span class="crcl">・病人腎功能：CrCl ${m.crcl} mL/min</span>`+
+  const busy=!(phase==='drug'||phase==='dose')||b.over, ns=nextStep(b), hl=k=>D.guide&&ns===k?' next':'';
+  const btns=[
+    ['assess','🩺 發燒評估','assess',b.assessed,b.assessed?'🩺 已評估':null],
+    ['deduce','🔍 推理病原','deduce',!b.assessed||b.identified||b.guessLeft<=0,b.identified?'🔍 已確認':null],
+    ['culture',b.revealed?'🧫 培養已回報':(b.cultureLeft!==null?`🧫 培養中（${b.cultureLeft}）`:'🧫 送培養'),'cult',b.cultureLeft!==null||b.revealed],
+    ...(b.shock?[['fluid',b.shock.fluids?'💧 已輸液':'💧 輸液 30 mL/kg','sep',b.shock.fluids],['pressor',b.shock.pressor?'💉 升壓劑使用中':'💉 Norepinephrine','sep',!b.shock.fluids||b.shock.pressor]]:[]),
+    ['fever',b.antipyr?'🌡️ 已給退燒藥':'🌡️ 退燒藥','',b.antipyr],
+    ['skill',`✦ ${CLASSES[camp.cls].skill}`,'skill',b.skillUsed],
+    ...(D.cheat?[['cheat','📖 抗生素小抄','',false]]:[]),
+  ];
+  $('freeBtns').innerHTML=btns.map(([id,label,cls,dis])=>`<button class="sbtn ${cls}${hl(id)}" data-act="${id}" ${(dis||(busy&&id!=='cheat'))?'disabled':''}>${label}</button>`).join('');
+  $('freeBtns').querySelectorAll('button').forEach(x=>x.onclick=()=>freeAct(x.dataset.act));
+  const steps=[['assess','發燒評估',b.assessed],['deduce','推理病原',b.identified],['culture','送培養',b.cultureLeft!==null||b.revealed],...(b.shock?[['fluid','輸液',b.shock.fluids],['pressor','升壓劑',b.shock.pressor]]:[]),['drug','給抗生素',b.history.length>0]];
+  const guide=D.guide?`<div class="guide">${steps.map(([k,t,done],i)=>`<span class="${done?'done':(ns===k?'now':'')}">${done?'✓':(i+1)} ${t}</span>`).join('')}</div>`:'';
+  const vit=`🌡️ ${v.t}°C　心跳 ${v.hr}　血壓 ${v.bp}　呼吸 ${v.rr}${v.spo2?`　SpO₂ ${v.spo2}%`:''}${v.lactate&&b.assessed?`　乳酸 ${v.lactate}`:''}`;
+  const body=b.assessed?`${m.clues.map(c=>'・'+c).join('<br>')}<br><span class="crcl">・病人腎功能：CrCl ${m.crcl} mL/min</span>`:`<span class="muted">還沒評估：先按「🩺 發燒評估」問病史、做身體檢查、找感染部位。</span>`;
+  $('intel').innerHTML=`<div class="who" style="color:var(--gold);font-weight:700">病人發燒了｜${D.name}</div><div class="vit">${vit}</div>${guide}${body}`+
     `<div class="cul">${b.revealed?'<b style="color:var(--green)">培養與藥敏結果</b><br>'+m.culture.map(c=>'・'+c).join('<br>'):(b.cultureLeft!==null?'培養中……結果回報前請先做經驗性治療。':'尚未送培養。')}</div>`; }
 function addLog(html,cls=''){ const d=document.createElement('div'); if(cls) d.className=cls; d.innerHTML=html; $('log').appendChild(d); $('log').scrollTop=1e6; }
-$('btnSkill').onclick=()=>{ if(phase!=='drug'&&phase!=='dose') return; const r=useSkill(battle,camp); if(r.ok){SFX.cult(); addLog('✦ '+r.msg,'g'); updateBattleUI();} };
-$('btnCulture').onclick=()=>{ if(phase!=='drug'&&phase!=='dose') return; const r=sendCulture(battle); if(r.ok){SFX.cult(); addLog('🧫 '+r.msg,'g'); updateBattleUI();} };
-function pickDrug(){ phase='drug'; updateBattleUI();
-  $('actArea').innerHTML=`<div class="ask">第 ${battle.turn} 回合：要用哪一種抗生素？</div><div class="choices grid">${DRUG_ORDER.map((id,k)=>`<button data-d="${id}"><b>${k+1}</b><span>${DRUGS[id].name}<small>${DRUGS[id].zh}</small></span></button>`).join('')}</div>`;
-  $('actArea').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{ SFX.tap(); pickDose(btn.dataset.d); }); }
-function pickDose(drug){ phase='dose';
-  $('actArea').innerHTML=`<div class="ask">${DRUGS[drug].name} 的劑量？（CrCl ${battle.m.crcl}）</div><div class="choices">
+function freeAct(k){ if(!battle||battle.over) return; if(k==='cheat') return cheatSheet(); if(phase!=='drug'&&phase!=='dose') return; let r;
+  if(k==='assess') r=assess(battle,camp);
+  else if(k==='deduce') return openDeduce();
+  else if(k==='culture') r=sendCulture(battle);
+  else if(k==='fever') r=antipyretic(battle);
+  else if(k==='fluid') r=sepsisAct(battle,'fluids');
+  else if(k==='pressor') r=sepsisAct(battle,'pressor');
+  else if(k==='skill') r=useSkill(battle,camp);
+  if(r&&r.ok){ SFX.cult(); addLog({assess:'🩺 ',culture:'🧫 ',fever:'🌡️ ',fluid:'💧 ',pressor:'💉 ',skill:'✦ '}[k]+r.msg,'g'); } else if(r) addLog(r.msg,'s');
+  updateBattleUI(); }
+function openDeduce(){ const b=battle,m=b.m,D=dz(),site=SITES.find(s=>s.id===m.site);
+  modal(`<span class="tag">推理病原</span><h3>誰是這次的病原？</h3><p style="font-size:14px">感染部位：<b>${site.name}</b><br>染色線索：<b>${SUSPECTS[m.answer].gram}</b><br><span style="color:var(--sub)">${site.list}</span></p>
+    <div class="suspects">${m.suspects.map(s=>`<button data-s="${s}"><b>${SUSPECTS[s].name}</b>${D.hintSuspects?`<small>${SUSPECTS[s].gram}</small>`:''}</button>`).join('')}</div>
+    <p style="font-size:13px;color:var(--sub);margin:8px 0 0">剩下 ${b.guessLeft} 次機會。猜對下一次有效給藥 ×1.25；猜錯沒有懲罰，等培養報告也能知道答案。</p><button class="ghost" onclick="closeModal()">先不猜</button>`);
+  $('ovBody').querySelectorAll('.suspects button').forEach(x=>x.onclick=()=>{ const r=deduce(b,camp,x.dataset.s); closeModal(); if(!r.ok){ addLog(r.msg,'s'); return; }
+    if(r.correct){ SFX.crit(); floater('推理成功！','#c94f80',55,30); addLog('🔍 '+r.msg,'y'); } else { SFX.miss(); addLog('🔍 '+r.msg,'e'); } updateBattleUI(); }); }
+function cheatSheet(){ modal(`<span class="tag">抗生素小抄</span><h3>每種藥打得到哪些菌</h3><table>${DRUG_ORDER.map(id=>`<tr><td><b>${DRUGS[id].name}</b><br><small>${DRUGS[id].zh}</small></td><td>${DRUGS[id].spec}</td></tr>`).join('')}</table><button class="big" onclick="closeModal()">知道了</button>`); }
+function pickDrug(){ phase='drug'; updateBattleUI(); const b=battle, ns=nextStep(b), D=dz();
+  const tip = ns!=='drug' ? `<div class="tipline">${{assess:'建議先按上面的「🩺 發燒評估」',deduce:'可以先「🔍 推理病原」，猜對有加成',culture:'給藥前記得先「🧫 送培養」',fluid:'敗血性休克：先「💧 輸液」',pressor:'輸液後血壓仍低：加「💉 Norepinephrine」'}[ns]}（這些都不花回合）</div>` : '';
+  $('actArea').innerHTML=`${tip}<div class="ask">第 ${b.turn} 回合：選一種抗生素</div><div class="choices grid">${DRUG_ORDER.map((id,k)=>`<button data-d="${id}"><b>${k+1}</b><span>${DRUGS[id].name}<small>${DRUGS[id].zh}</small></span></button>`).join('')}</div>`;
+  $('actArea').querySelectorAll('button[data-d]').forEach(btn=>btn.onclick=()=>{ SFX.tap(); pickDose(btn.dataset.d); }); }
+function pickDose(drug){ phase='dose'; updateBattleUI(); const D=dz();
+  if(D.autoDose){ const adj=needsAdjust(drug,battle.m.crcl);
+    $('actArea').innerHTML=`<div class="ask">確認用 ${DRUGS[drug].name}？</div><p class="dosenote">低級會自動依腎功能設定劑量（CrCl ${battle.m.crcl}：${adj?'需要調整':'標準劑量'}）。</p><div class="choices"><button data-a="${adj?1:0}" class="go"><b>出招</b><span>用 ${DRUGS[drug].name}</span></button></div><button class="ghost" id="btnBackDrug">← 重選藥物</button>`; }
+  else $('actArea').innerHTML=`<div class="ask">${DRUGS[drug].name} 的劑量？（CrCl ${battle.m.crcl}）</div><div class="choices">
    <button data-a="0"><b>1</b><span>標準劑量</span></button><button data-a="1"><b>2</b><span>依腎功能調整<small>減量或延長給藥間隔</small></span></button></div>
    <button class="ghost" id="btnBackDrug">← 重選藥物</button>`;
-  $('actArea').querySelectorAll('button[data-a]').forEach(btn=>btn.onclick=()=>{ SFX.tap(); ringThen(mult=>act(drug,btn.dataset.a==='1',mult)); });
-  $('btnBackDrug').onclick=()=>pickDrug(); }
-function ringThen(cb){ phase='ring'; $('actArea').innerHTML=''; const ring=$('ring'), blue=$('ringBlue'); ring.style.display='block'; const t0=performance.now(); let done=false;
-  const scale=()=>{ const k=(performance.now()-t0)/1100; return Math.max(.5,2.6-1.6*k); };
-  const step=()=>{ if(done) return; const s=scale(); blue.style.transform=`translate(-50%,-50%) scale(${s})`; if(performance.now()-t0>1600) finish(); else requestAnimationFrame(step); };
-  const finish=()=>{ if(done) return; done=true; const s=scale(); ring.style.display='none'; const d=Math.abs(s-1); const mult=d<.12?1.2:(d<.3?1.1:1.0);
-    floater(mult===1.2?'完美時機！':(mult===1.1?'不錯！':'時機偏了'),'#e8901a',40); cb(mult); };
-  ring.onclick=finish; requestAnimationFrame(step); }
+  $('actArea').querySelectorAll('button[data-a]').forEach(btn=>btn.onclick=()=>{ SFX.tap(); const adj=btn.dataset.a==='1'; if(D.autoDose) act(drug,adj,1.1); else ringThen(mult=>act(drug,adj,mult)); });
+  $('btnBackDrug').onclick=()=>{ SFX.tap(); pickDrug(); }; }
+// 時機圈：慢慢縮放、不會自動結束，點錯也一定出招，只影響傷害大小
+function ringThen(cb){ phase='ring'; updateBattleUI(); $('actArea').innerHTML=`<div class="tipline">藍圈和金圈重疊時點一下畫面或下面的按鈕。不用急，它會一直縮放，等你準備好。</div><button class="big" id="ringBtn">出招！</button>`;
+  const ring=$('ring'), blue=$('ringBlue'); ring.style.display='block'; const t0=performance.now(); let done=false; const P=3200;
+  const scale=()=>{ const k=((performance.now()-t0)%P)/P, u=k<.5?k*2:2-k*2; return 2.3-1.8*u; };
+  const step=()=>{ if(done) return; blue.style.transform=`translate(-50%,-50%) scale(${Math.max(.45,scale())})`; requestAnimationFrame(step); };
+  const finish=()=>{ if(done) return; done=true; const s=Math.max(.45,scale()); ring.style.display='none'; const d=Math.abs(s-1); const mult=d<.15?1.2:(d<.35?1.1:1.0);
+    floater(mult===1.2?'完美時機！':(mult===1.1?'不錯！':'出招！'),'#e8901a',40); cb(mult); };
+  ring.onclick=finish; $('ringBtn').onclick=finish; requestAnimationFrame(step); }
 function floater(txt,col,xPct,yPct=40){ const d=document.createElement('div'); d.className='fl'; d.textContent=txt; d.style.color=col; d.style.left=xPct+'%'; d.style.top=yPct+'%'; $('floaters').appendChild(d); setTimeout(()=>d.remove(),1000); }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function act(drug,adjust,mult){ phase='anim'; const ev=resolveTurn(battle,camp,{drug,adjust,timing:mult});
+async function act(drug,adjust,mult){ phase='anim'; $('actArea').innerHTML='<div class="tipline">出招中……</div>'; updateBattleUI(); const ev=resolveTurn(battle,camp,{drug,adjust,timing:mult}); const sum=[];
   for(const e of ev){
     if(e.t==='info'){ addLog('💊 '+e.msg,'g'); await wait(400); }
     if(e.t==='player'){ const d=DRUGS[e.drug]; addLog(`你給予 <b>${d.name}</b>（${e.adjust?'依腎功能調整':'標準劑量'}）`);
       anim.heroDx=6; anim.shot={t0:tick,oral:ORAL.includes(e.drug),kind:e.dmg>0?(e.outcome==='precise'?'precise':'hit'):'miss'}; await wait(160); anim.heroDx=0; await wait(110);
-      if(e.dmg>0){ anim.monFlash=tick+250; (e.outcome==='precise'?SFX.crit:SFX.hit)(); floater('-'+e.dmg, e.outcome==='precise'?'#f08a24':'#e0577a',70,30); addLog(`${battle.m.name} 受到 <b>${e.dmg}</b> 點傷害。`, e.outcome==='precise'?'y':''); }
-      else { SFX.miss(); floater('無效！','#9a8fb0',70,30); }
-      e.notes.forEach(n=>addLog('→ '+n, /無效|不涵蓋|毒性|不足|壓力|折扣/.test(n)?'e':'g'));
+      if(e.dmg>0){ anim.monFlash=tick+250; (e.outcome==='precise'?SFX.crit:SFX.hit)(); floater('-'+e.dmg, e.outcome==='precise'?'#f08a24':'#e0577a',70,30); addLog(`${dispName()} 受到 <b>${e.dmg}</b> 點傷害。`, e.outcome==='precise'?'y':''); sum.push(`<li class="${e.outcome==='precise'?'y':'g'}">${d.name}：造成 ${e.dmg} 點傷害</li>`); }
+      else { SFX.miss(); floater('無效！','#9a8fb0',70,30); sum.push(`<li class="e">${d.name}：無效</li>`); }
+      e.notes.forEach(n=>{ const bad=/無效|不涵蓋|毒性|不足|壓力|折扣|延遲|還沒送培養/.test(n); addLog('→ '+n, bad?'e':'g'); sum.push(`<li class="${bad?'e':'g'}">${n}</li>`); });
       if(e.tox>0){ await wait(300); anim.heroFlash=tick+300; SFX.hurt(); floater('-'+e.tox,'#d9455f',22,40); }
       updateBattleUI(); await wait(650); }
     if(e.t==='monster'){ anim.monDx=-16; await wait(160); anim.monDx=0; anim.heroFlash=tick+250; SFX.hurt(); $('scene').classList.add('shake'); setTimeout(()=>$('scene').classList.remove('shake'),300);
-      floater('-'+e.dmg,'#d9455f',22,40); addLog(`${battle.m.name} 反撲！病人穩定度 −${e.dmg}。`,'e'); updateBattleUI(); await wait(600); }
-    if(e.t==='culture'){ SFX.cult(); addLog('🧫 培養與藥敏報告出來了！看看「病原情報」，有沒有更窄的藥可以用？','y'); updateBattleUI(); await wait(400); }
+      floater('-'+e.dmg,'#d9455f',22,40); addLog(`${dispName()} 反撲！病人穩定度 −${e.dmg}。`,'e'); sum.push(`<li class="e">${dispName()} 反撲：病人穩定度 −${e.dmg}</li>`); updateBattleUI(); await wait(600); }
+    if(e.t==='shock'){ anim.heroFlash=tick+250; SFX.hurt(); floater('-'+e.dmg,'#d9455f',22,52); addLog(`敗血性休克：血壓撐不住，病人穩定度 −${e.dmg}。（輸液和升壓劑可以減輕）`,'e'); sum.push(`<li class="e">休克：病人穩定度 −${e.dmg}</li>`); updateBattleUI(); await wait(450); }
+    if(e.t==='culture'){ SFX.cult(); addLog(`🧫 培養與藥敏報告出來了！病原是 <b>${battle.m.org}</b>。看看「病原情報」，有沒有更窄的藥可以用？`,'y'); sum.push('<li class="y">培養報告回來了：看看有沒有更窄的藥</li>'); updateBattleUI(); await wait(400); }
     if(e.t==='end'){ await endBattle(e.result); return; } }
-  pickDrug(); }
+  phase='result'; updateBattleUI();
+  $('actArea').innerHTML=`<div class="turnsum"><div class="ask">第 ${battle.turn-1} 回合結果</div><ul>${sum.join('')}</ul></div><button class="big" id="btnNextTurn">繼續</button>`;
+  $('btnNextTurn').onclick=()=>{ SFX.tap(); pickDrug(); }; }
 async function endBattle(result){ phase='end'; const m=battle.m; if(result==='win'){ anim.monGone=true; SFX.win(); } else SFX.lose();
   const fin=finishBattle(battle,camp); save(); updateBattleUI();
   const rows=battle.history.map(h=>`<tr><td>${h.turn}</td><td>${DRUGS[h.drug].name}${h.revealed?'':'<br><small>（培養前）</small>'}</td><td>${h.adjust?'調整':'標準'}</td><td>${{miss:'無效',partial:'效果打折',under:'劑量不足',overdose:'毒性蓄積',precise:'精準打擊',hit:'有效'}[h.outcome]}${h.rp?`<br><small>壓力+${h.rp}</small>`:''}</td></tr>`).join('');
   const head={win:'勝利！',lose:'病人撐不住了……',timeout:'病程拖太久了……',resist:'超級細菌誕生了……'}[result];
   const isFinal=result==='win'&&camp.cleared.length===MONSTERS.length&&m.boss;
+  const D=dz(), lessonKey={low:'basic',mid:'lesson',high:'resist'}[camp.diff];
   modal(`<span class="tag">${result==='win'?'戰鬥結算':'戰鬥失敗'}</span><h3>${head}</h3>
-    ${result==='win'?`<p>獲得 EXP ${m.boss?80:50}。${fin.clean?'全程沒有不必要的廣效藥，抗藥性壓力 −15！':'這場有不必要的廣效用藥，抗藥性壓力沒有下降。'}${fin.up?`<b style="color:var(--gold)">升級！Lv ${camp.level}，病人穩定度上限提高。</b>`:''}<br>解鎖圖鑑：<b>${m.name}</b></p>`:(fin.audit?'<p>感控小組介入審查全院用藥，抗藥性壓力 −30。下次培養報告出來後，記得換成最窄而有效的藥！</p>':'<p>抗藥性壓力已還原到開戰前。看看下面的回顧再挑戰一次！</p>')}
+    ${result==='win'?`<p>病原是 <b>${m.org}</b>。獲得 EXP ${m.boss?80:50}。${fin.clean?'全程沒有不必要的廣效藥，抗藥性壓力 −15！':'這場有不必要的廣效用藥，抗藥性壓力沒有下降。'}${fin.up?`<b style="color:var(--gold)">升級！Lv ${camp.level}，病人穩定度上限提高。</b>`:''}<br>解鎖圖鑑：<b>${m.name}</b>（${D.name}重點）</p>`:(fin.audit?'<p>感控小組介入審查全院用藥，抗藥性壓力 −30。下次培養報告出來後，記得換成最窄而有效的藥！</p>':'<p>抗藥性壓力已還原到開戰前。看看下面的回顧再挑戰一次！</p>')}
     <p style="color:var(--gold);font-weight:700;margin-bottom:0">本場回顧</p><table><tr><th>回合</th><th>藥物</th><th>劑量</th><th>結果</th></tr>${rows}</table>
-    <p style="color:var(--gold);font-weight:700;margin-bottom:0">正確做法</p><p style="margin-top:4px">${m.lesson}</p>
+    <p style="color:var(--gold);font-weight:700;margin-bottom:0">${D.name}重點</p><p style="margin-top:4px">${m[lessonKey]}</p>
+    ${camp.diff!=='mid'?`<p style="color:var(--gold);font-weight:700;margin-bottom:0">正確做法</p><p style="margin-top:4px">${m.lesson}</p>`:''}
     ${result==='win'?`<button class="big" id="mNext">${isFinal?'看結局':'回地圖'}</button>`:`<button class="big" id="mRetry">再挑戰</button><button class="ghost" id="mMap">回地圖</button>`}`);
   if(result==='win'){ firstBattleDone=true; save(); $('mNext').onclick=()=>{ closeModal(); isFinal?openEnd():openMap(); }; }
   else { $('mRetry').onclick=()=>{ closeModal(); startFight(battle.idx); }; $('mMap').onclick=()=>{ closeModal(); openMap(); }; } }
-function openEnd(){ show('sEnd'); $('endTxt').innerHTML=`<div class="who">感染科主任：</div>${camp.name}，你收齊了 C・U・R・E・S，打倒了敗血症魔王！<br>最後抗藥性壓力：<b>${camp.resist}</b>／100　等級：Lv ${camp.level}<br><br>你學會了：<br>・先看革蘭氏染色、檢體與情境做經驗性治療<br>・一定要送培養，結果出來就降階到最窄有效的藥<br>・依 CrCl 調整劑量，但 Ceftriaxone 單純腎功能不全不需減量<br>・MRSA 用 Vancomycin；綠膿桿菌要選有抗綠膿活性的藥<br>・腸球菌對頭孢菌素天生抗藥，首選 Ampicillin<br>・肺炎鏈球菌對 Penicillin 敏感時可降階到 Ampicillin<br>・困難梭菌用 Fidaxomicin 或「口服」Vancomycin，靜脈 Vancomycin 無效<br>・ESBL 菌血症即使體外 Pip/Tazo 敏感，仍以 Meropenem 為主（MERINO）<br>・敗血症要搶時間，越早給有效抗生素越好<br><br><b style="color:var(--gold)">下一科（心臟科、腎臟科……）施工中，敬請期待！</b>`; }
+const END_LESSONS={
+  low:['發燒 ≥38.3°C：先評估生命徵象、問病史、找感染部位','感染部位＋革蘭氏染色，就能推理最可能的病原','退燒藥讓病人舒服，但不能治療感染','先送培養，再給經驗性抗生素','記住每種抗生素打得到哪些菌：Cefazolin 打 MSSA、Vancomycin 打 MRSA、腸球菌用 Ampicillin','困難梭菌用口服 Fidaxomicin 或口服 Vancomycin'],
+  mid:['先看革蘭氏染色、檢體與情境做經驗性治療','一定要送培養，結果出來就降階到最窄有效的藥','依 CrCl 調整劑量，但 Ceftriaxone 單純腎功能不全不需減量','MRSA 用 Vancomycin；綠膿桿菌要選有抗綠膿活性的藥','腸球菌對頭孢菌素天生抗藥，首選 Ampicillin','肺炎鏈球菌對 Penicillin 敏感時可降階到 Ampicillin','困難梭菌用 Fidaxomicin 或「口服」Vancomycin，靜脈 Vancomycin 無效','ESBL 菌血症即使體外 Pip/Tazo 敏感，仍以 Meropenem 為主（MERINO）'],
+  high:['給抗生素前先抽血液培養：先給藥會讓培養陽性率明顯下降（FABLED）','用錯藥、用太廣的藥，都會篩選出抗藥菌','MRSA 靠 PBP2a、ESBL 靠分解頭孢、腸球菌天生抗頭孢：知道機轉才知道換哪一類藥','敗血性休克：1 小時內給有效抗生素、3 小時內至少 30 mL/kg 晶體輸液','輸液後 MAP 仍 <65：首選 Norepinephrine，目標 MAP ≥65','困難梭菌芽孢不怕酒精，要接觸隔離、用肥皂洗手'],
+};
+function openEnd(){ show('sEnd'); const D=dz(), nx=nextDiff(camp);
+  $('endTxt').innerHTML=`<div class="who">感染科主任：</div>${camp.name}，你在${D.name}收齊了 C・U・R・E・S，打倒了敗血症魔王！<br>最後抗藥性壓力：<b>${camp.resist}</b>／100　等級：Lv ${camp.level}<br><br>${D.name}你學會了：<br>${END_LESSONS[camp.diff].map(s=>'・'+s).join('<br>')}<br><br><b style="color:var(--gold)">${nx?`下一站：${DIFFS[nx].name}・${DIFFS[nx].topic}`:'感染科學習路線全部完成！下一科（心臟科、腎臟科……）施工中，敬請期待！'}</b>`;
+  $('btnNextLv').style.display=nx?'block':'none'; if(nx) $('btnNextLv').textContent=`挑戰${DIFFS[nx].name}`; }
+$('btnNextLv').onclick=()=>{ SFX.win(); advanceDiff(camp); save(); openMap(); };
 $('btnAgain').onclick=()=>{ try{localStorage.removeItem(SAVE_KEY);}catch(e){} camp=null; show('sTitle'); refreshTitle(); };
 
 // ---------- 新手教學 ----------
 const TUT=[
- ['敵人就是病原菌！','看「病原情報」：檢體、革蘭氏染色、型態、感染情境，還有病人的腎功能（CrCl）。'],
- ['選藥，再選劑量','藥物沒涵蓋這隻菌＝完全無效，細菌還會變強。<br>腎功能差卻用標準劑量＝藥物蓄積反傷病人；不需調整卻減量＝劑量不足。'],
- ['記得送培養！','「送培養」不花回合，但要等 2 回合才回報。報告出來後，改用<b>最窄而有效</b>的藥＝精準打擊 ×1.5。'],
- ['小心抗藥性壓力','明明有更窄的藥卻繼續用廣效藥，抗藥性壓力會上升；滿 100 就誕生超級細菌。<br>出手時藍圈縮到金圈點一下，只會影響傷害大小，<b>有沒有效只由你的選擇決定</b>。'],
+ ['敵人就是病原菌！','病人發燒了，但病原還是一團「？？？」。先按「🩺 發燒評估」量生命徵象、找感染部位，「病原情報」才會出現。'],
+ ['當個細菌偵探','按「🔍 推理病原」：從感染部位和革蘭氏染色，猜出是哪隻細菌。猜對下一擊 ×1.25；猜錯沒有懲罰。地圖上的「🔎 嫌犯檔案」整理了各部位常見的菌。'],
+ ['記得送培養！','「送培養」不花回合，但要等 2 回合才回報。報告出來後，改用<b>最窄而有效</b>的藥＝精準打擊 ×1.5。退燒藥只會讓病人舒服，不能治療感染。'],
+ ['選藥，再選劑量','藥物沒涵蓋這隻菌＝完全無效，細菌還會變強。<br>腎功能差卻用標準劑量＝藥物蓄積反傷病人；不需調整卻減量＝劑量不足。（低級會自動設定劑量）'],
+ ['小心抗藥性壓力','明明有更窄的藥卻繼續用廣效藥，抗藥性壓力會上升；滿 100 就誕生超級細菌。<br>出手時藍圈和金圈重疊再點，只會影響傷害大小，不用急，<b>有沒有效只由你的選擇決定</b>。'],
 ];
-function tutorial(k){ modal(`<span class="tag">新手教學</span><h3>${TUT[k][0]}</h3><p>${TUT[k][1]}</p><div style="text-align:right;color:var(--sub);font-size:13px">${k+1}／${TUT.length}</div><button class="big" id="tutNext">知道了！</button>`);
-  $('tutNext').onclick=()=>{ SFX.tap(); if(k<TUT.length-1) tutorial(k+1); else { closeModal(); pickDrug(); } }; }
+function tutorial(k,done){ modal(`<span class="tag">新手教學</span><h3>${TUT[k][0]}</h3><p>${TUT[k][1]}</p><div style="text-align:right;color:var(--sub);font-size:13px">${k+1}／${TUT.length}</div><button class="big" id="tutNext">${k<TUT.length-1?'下一頁':'知道了，開始！'}</button><button class="ghost" id="tutSkip">跳過教學</button>`);
+  $('tutNext').onclick=()=>{ SFX.tap(); if(k<TUT.length-1) tutorial(k+1,done); else { closeModal(); done(); } };
+  $('tutSkip').onclick=()=>{ SFX.tap(); closeModal(); done(); }; }
 
 // ---------- 彈窗 / 雜項 ----------
 function modal(html){ $('ovBody').innerHTML=html; $('ov').classList.add('on'); }
@@ -818,12 +1094,13 @@ function refreshTitle(){ const has=!!(camp||load()); $('btnContinue').style.disp
 $('btnReset').onclick=()=>{ modal(`<span class="tag">刪除紀錄</span><h3>確定要從頭開始嗎？</h3><p>等級、圖鑑、通關碎片和抗藥性壓力都會清空，刪除後無法復原。<br>想保留一份備份，可以先到「存檔轉移」複製代碼。</p><button class="big" id="doReset">確定刪除，重新開始</button><button class="ghost" onclick="closeModal()">取消</button>`);
   $('doReset').onclick=()=>{ try{localStorage.removeItem(SAVE_KEY);}catch(e){} try{window.claude?.hot?.snapshot?.(()=>({}));}catch(e){} camp=null; battle=null; firstBattleDone=false; closeModal(); refreshTitle(); show('sName'); $('inName').value=''; $('btnName').disabled=true; }; };
 document.addEventListener('keydown',e=>{ if(phase==='ring'&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); $('ring').click(); return; }
-  if(phase==='drug'&&'123456789'.includes(e.key)){ const b=$('actArea').querySelectorAll('button')[+e.key-1]; b&&b.click(); }
+  if(phase==='result'&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); $('btnNextTurn')&&$('btnNextTurn').click(); return; }
+  if(phase==='drug'&&'123456789'.includes(e.key)){ const b=$('actArea').querySelectorAll('button[data-d]')[+e.key-1]; b&&b.click(); }
   if(phase==='dose'&&'12'.includes(e.key)){ const b=$('actArea').querySelectorAll('button[data-a]')[+e.key-1]; b&&b.click(); } });
 (function qr(){ if(innerWidth<900) return; const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
   s.onload=()=>{ $('qr').textContent=''; try{ new QRCode($('qr'),{text:/claude/.test(location.hostname)?'https://claude.ai/artifact/AeMmxJhQyJ9Hy44j1fHL34':location.href,width:180,height:180}); }catch(e){ $('qr').textContent='（無法產生 QR code）'; } };
   s.onerror=()=>{ $('qr').textContent='（無法產生 QR code，請直接分享網址）'; }; document.head.appendChild(s); })();
-function boot(d){ if(d&&d.camp){ camp=d.camp; firstBattleDone=!!d.firstBattleDone; } refreshTitle(); requestAnimationFrame(loop); }
+function boot(d){ if(d&&d.camp){ camp=normCamp(d.camp); firstBattleDone=!!d.firstBattleDone; } refreshTitle(); requestAnimationFrame(loop); }
 try{ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data??{}); }catch(e){ boot({}); }
 </script>
 </body>
