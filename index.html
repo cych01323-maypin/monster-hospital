@@ -127,6 +127,54 @@ b.tierh{color:#fff;padding:2px 10px;border-radius:999px;font-size:13px}
 .suspects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .suspects button{min-height:56px;background:var(--panel2);border:2px solid #c9a45a;border-radius:12px;padding:8px;font-family:inherit;font-size:16px;color:var(--ink);box-shadow:0 3px 0 #141a27}
 .suspects button small{display:block;color:var(--sub);font-size:12px;margin-top:2px}
+/* ---- 直式手機：每步的主要按鈕固定在畫面下緣，不用捲動就看得到 ---- */
+.wrap{padding:52px 10px 16px}
+.frame{padding:10px}
+.cta{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:8;margin:10px 0 4px}
+.cta .big{margin:8px 0}
+.big.alt{background:rgba(23,28,40,.92);color:var(--gold);border:2px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.45)}
+#btnName,#btnDiffGo,#btnDepart,#btnNextLv,#btnGoNext{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:8}
+#btnGo{display:none}
+.stephint{color:var(--sub);font-size:14px;text-align:center;margin:2px 0 8px}
+.stepbar{display:flex;justify-content:center;gap:6px;margin:0 0 8px;font-size:13px;color:var(--sub)}
+.stepbar span{padding:3px 10px;border:2px solid var(--line);border-radius:999px}
+.stepbar span.on{border-color:var(--gold);color:#2a1d08;background:var(--gold);font-weight:700}
+.stepbar span.done{border-color:var(--green);color:var(--green)}
+/* 標題圖不要把按鈕擠出畫面 */
+#cvTitle{height:min(88vw,34vh);object-fit:cover;object-position:center 70%}
+.title{font-size:clamp(32px,10vw,44px)}
+/* 選職業：點了就有明顯回饋 */
+.cls.sel{background:#3a3424}
+.cls.sel::after{content:'✓';margin-left:auto;align-self:center;color:#2a1d08;background:var(--gold);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+/* 選難度：只展開選中的那一級 */
+.diffc:not(.sel) ul{display:none}
+.diffc:not(.sel){padding:8px 10px}
+.diffc:not(.sel) .lvbadge{width:36px;height:36px;font-size:17px}
+.diffc h4{font-size:17px}
+/* 地圖：前往按鈕 */
+#btnGoNext{margin:12px 0 4px}
+/* 戰鬥：畫面壓縮，選藥區一次看得到 */
+#cvBattle{height:min(60vw,30vh);object-fit:cover;object-position:center 62%}
+#sBattle .hrow{margin-top:2px;font-size:16px}
+#sBattle .bar{margin:4px 0}
+#sBattle .meter{margin-top:2px}
+#freeBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+#freeBtns .sbtn{font-size:13px;padding:6px 4px;min-height:44px;line-height:1.25}
+.choices.grid{grid-template-columns:repeat(3,1fr);gap:6px}
+.choices.grid button{flex-direction:column;align-items:flex-start;gap:2px;font-size:14px;padding:6px 7px;min-height:58px;line-height:1.25;word-break:break-word}
+.choices.grid button b{font-size:12px;padding:0 6px}
+.choices.grid button small{font-size:11px}
+#btnNextTurn,#ringBtn{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:8}
+/* 彈窗：主要按鈕固定在彈窗底部 */
+.modal .big{position:sticky;bottom:-18px;z-index:3;margin-bottom:0}
+@media (max-height:640px){ #cvBattle{height:min(56vw,27vh)} .box{padding:10px 12px} }
+/* 行動回饋：固定在畫面上方的提示條，不用捲動就看得到 */
+#toast{position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translate(-50%,-12px);width:min(92vw,440px);z-index:60;background:#2b3550;border:2px solid var(--gold);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:15px;line-height:1.55;box-shadow:0 10px 26px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast b{color:var(--gold)}
+.fb .vit{font-size:15px;margin:6px 0 8px;color:var(--ink)}
+.fb ul{margin:6px 0;padding-left:18px;line-height:1.6;font-size:15px}
+.fb .next{background:rgba(242,201,76,.12);border:2px dashed #c9a45a;border-radius:12px;padding:8px 12px;font-size:14px;margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -141,8 +189,7 @@ b.tierh{color:#fff;padding:2px 10px;border-radius:999px;font-size:13px}
   <div class="title">怪物醫院</div>
   <div class="subtitle">— 第一科・感染科：抗生素之戰 —</div>
   <canvas class="px" id="cvTitle" data-w="160" data-h="150" width="160" height="150"></canvas>
-  <button class="big" id="btnStart">按下 START</button>
-  <button class="ghost" id="btnContinue" style="display:none">繼續上次的冒險</button>
+  <div class="cta"><button class="ghost" id="btnContinue" style="display:none">繼續上次的冒險</button><button class="big" id="btnStart">按下 START</button></div>
   <button class="ghost" id="btnTransfer">存檔轉移（換瀏覽器接著玩）</button>
   <button class="ghost" id="btnReset" style="display:none">刪除紀錄，重新開始</button>
   <div class="foot">感染科 5 區 8 戰・低中高三級學習路線・最終 Boss 敗血症｜教學用 HD-2D 風 RPG</div>
@@ -1170,6 +1217,72 @@ document.addEventListener('keydown',e=>{ if(phase==='ring'&&(e.key===' '||e.key=
 (function qr(){ if(innerWidth<900) return; const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
   s.onload=()=>{ $('qr').textContent=''; try{ new QRCode($('qr'),{text:/claude/.test(location.hostname)?'https://claude.ai/artifact/AeMmxJhQyJ9Hy44j1fHL34':location.href,width:180,height:180}); }catch(e){ $('qr').textContent='（無法產生 QR code）'; } };
   s.onerror=()=>{ $('qr').textContent='（無法產生 QR code，請直接分享網址）'; }; document.head.appendChild(s); })();
+// ---------- 直式手機流程：一次一步、主要按鈕不用捲動 ----------
+(function(){
+  const STEPS=['取名','職業','難度'];
+  function stepbar(i){ return `<div class="stepbar">${STEPS.map((t,k)=>`<span class="${k<i?'done':(k===i?'on':'')}">${k<i?'✓ ':(k+1)+' '}${t}</span>`).join('')}</div>`; }
+  [['sName',0],['sClass',1],['sDiff',2]].forEach(([id,i])=>{ const sec=$(id); if(sec&&!sec.querySelector('.stepbar')) sec.insertAdjacentHTML('afterbegin',stepbar(i)); });
+  const cl=$('clsList'); if(cl&&!$('clsHint')) cl.insertAdjacentHTML('beforebegin','<div class="stephint" id="clsHint">點一下職業，就會進到下一步選難度</div>');
+  // 取名：按 Enter 也能下一步
+  $('inName').addEventListener('keydown',e=>{ if(e.key==='Enter'&&!$('btnName').disabled){ e.preventDefault(); $('btnName').click(); } });
+  // 選職業：點了直接進下一步
+  const _bcl=buildClassList;
+  buildClassList=function(){ _bcl.apply(this,arguments);
+    $('clsList').querySelectorAll('.cls').forEach(d=>{ const orig=d.onclick; d.onclick=e=>{ if(d.dataset.busy) return; orig&&orig.call(d,e); document.querySelectorAll('#clsList .cls').forEach(x=>x.dataset.busy='1');
+      setTimeout(()=>{ document.querySelectorAll('#clsList .cls').forEach(x=>delete x.dataset.busy); $('btnGo').click(); },320); }; }); };
+  // 選難度：按鈕寫出選了哪一級
+  const _bdl=buildDiffList;
+  buildDiffList=function(){ _bdl.apply(this,arguments); $('btnDiffGo').textContent=`以「${DIFFS[selDiff].name}」出發！`; };
+  // 標題：有存檔時「繼續」是主要按鈕
+  const _rt=refreshTitle;
+  refreshTitle=function(){ _rt.apply(this,arguments); const has=$('btnContinue').style.display!=='none';
+    $('btnContinue').className=has?'big':'ghost'; $('btnStart').className=has?'big alt':'big'; $('btnStart').textContent=has?'開始新冒險':'按下 START'; };
+  // 地圖：底部固定「前往下一關」
+  if(!$('btnGoNext')){ const b=document.createElement('button'); b.className='big'; b.id='btnGoNext'; $('sMap').appendChild(b); }
+  const _om=openMap;
+  openMap=function(){ _om.apply(this,arguments); const b=$('btnGoNext'); const allDone=camp.cleared.length===MONSTERS.length; const nx=nextDiff(camp);
+    if(!allDone){ const ci=currentIsland(); b.style.display='block'; b.textContent=`▶ 前往：${ISLANDS[ci].name}`; b.onclick=()=>{ SFX.tap(); openIntro(ci); }; }
+    else if(nx){ b.style.display='block'; b.textContent=`挑戰${DIFFS[nx].name}`; b.onclick=()=>{ SFX.win(); advanceDiff(camp); save(); openMap(); }; }
+    else b.style.display='none'; };
+  // 戰鬥：選藥區、出招、繼續 一出現就捲到看得見的位置
+  function ensureVisible(){ const sec=$('sBattle'); if(!sec.classList.contains('on')) return; const a=$('actArea'); if(!a.firstElementChild) return;
+    const top=56, vh=window.innerHeight; const ra=a.getBoundingClientRect(), rs=$('scene').getBoundingClientRect();
+    if(phase==='ring'){ const want=Math.min(rs.top-top, ra.bottom-(vh-12)); if(rs.top<top||ra.bottom>vh-12) window.scrollBy({top:Math.max(rs.top-top, Math.min(want, rs.top-top)),behavior:'smooth'}); return; }
+    if(ra.bottom>vh-12){ const d=Math.min(ra.bottom-(vh-12), ra.top-top); if(d>0) window.scrollBy({top:d,behavior:'smooth'}); }
+    else if(ra.top<top){ window.scrollBy({top:ra.top-top,behavior:'smooth'}); } }
+  if(window.MutationObserver) new MutationObserver(()=>setTimeout(ensureVisible,60)).observe($('actArea'),{childList:true});
+  // 病情資訊移到選藥區下面：評估結果改用結果卡顯示，選藥區更靠近戰鬥畫面
+  if($('intel')&&$('actArea')) $('actArea').after($('intel'));
+  refreshTitle();
+})();
+// ---------- 戰鬥回饋：評估、推理、送培養等的結果直接跳出來 ----------
+(function(){
+  if(!$('toast')){ const t=document.createElement('div'); t.id='toast'; t.setAttribute('role','status'); document.body.appendChild(t); t.onclick=()=>t.classList.remove('on'); }
+  let tt=null;
+  window.toast=function(html,ms){ const t=$('toast'); t.innerHTML=html; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),ms||2800); };
+  const NEXT={assess:'下一步：按「🩺 發燒評估」',deduce:'下一步：按「🔍 推理病原」猜猜是哪隻細菌（猜對下一擊 ×1.25）',culture:'下一步：給抗生素前先按「🧫 送培養」',fluid:'下一步：敗血性休克，先按「💧 輸液」',pressor:'下一步：輸液後血壓仍低，按「💉 Norepinephrine」',drug:'下一步：從下面選一種抗生素'};
+  function nextLine(){ const b=battle; if(!b||b.over) return ''; return `<div class="next">${NEXT[nextStep(b)]||''}</div>`; }
+  const after=fn=>setTimeout(fn,0);
+  const _assess=assess;
+  assess=function(b,c){ const r=_assess.apply(this,arguments);
+    if(r&&r.ok) after(()=>{ const m=b.m,v=m.vitals||{};
+      const vit=`🌡️ ${v.t}°C　心跳 ${v.hr}　血壓 ${v.bp}　呼吸 ${v.rr}${v.spo2?`　SpO₂ ${v.spo2}%`:''}${v.lactate?`　乳酸 ${v.lactate}`:''}`;
+      modal(`<div class="fb"><span class="tag">🩺 發燒評估結果</span><h3>病人的狀況</h3><div class="vit">${vit}</div><ul>${m.clues.map(x=>`<li>${x}</li>`).join('')}<li>腎功能：CrCl ${m.crcl} mL/min</li></ul>${nextLine()}<button class="big" id="fbOk">知道了</button></div>`);
+      $('fbOk').onclick=()=>{ SFX.tap(); closeModal(); }; });
+    return r; };
+  const _deduce=deduce;
+  deduce=function(b,c,s){ const r=_deduce.apply(this,arguments);
+    if(r&&r.ok) after(()=>{ modal(`<div class="fb"><span class="tag">🔍 推理結果</span><h3>${r.correct?'推理成功！':'這次沒猜中'}</h3><p>${r.msg}</p>${nextLine()}<button class="big" id="fbOk">知道了</button></div>`); $('fbOk').onclick=()=>{ SFX.tap(); closeModal(); }; });
+    return r; };
+  const ICON={sendCulture:'🧫',antipyretic:'🌡️',sepsisAct:'💉',useSkill:'✦'};
+  [['sendCulture',()=>sendCulture,f=>sendCulture=f],['antipyretic',()=>antipyretic,f=>antipyretic=f],['sepsisAct',()=>sepsisAct,f=>sepsisAct=f],['useSkill',()=>useSkill,f=>useSkill=f]].forEach(([name,get,set])=>{
+    const orig=get(); set(function(){ const r=orig.apply(this,arguments); if(r&&r.msg) after(()=>toast(`<b>${name==='sepsisAct'&&arguments[1]==='fluids'?'💧':ICON[name]}</b> ${r.msg}${r.ok&&battle&&!battle.over?`<br><span style="color:var(--sub);font-size:13px">${(NEXT[nextStep(battle)]||'')}</span>`:''}`)); return r; }); });
+  // 做完免費動作後，更新選藥區上方的提示
+  const _fa=freeAct; freeAct=function(k){ const r=_fa.apply(this,arguments); if(phase==='drug'&&battle&&!battle.over&&$('actArea').querySelector('button[data-d]')) pickDrug(); return r; };
+  // 彈窗關掉後，確定選藥區看得到
+  const _cm=closeModal; closeModal=function(){ _cm.apply(this,arguments); if($('sBattle').classList.contains('on')) setTimeout(()=>{ const a=$('actArea'); if(a&&a.firstElementChild){ const ra=a.getBoundingClientRect(); if(ra.top>window.innerHeight-160) window.scrollBy({top:ra.top-(window.innerHeight-260),behavior:'smooth'}); } },80); };
+})();
+
 function boot(d){ if(d&&d.camp){ camp=normCamp(d.camp); firstBattleDone=!!d.firstBattleDone; } refreshTitle(); requestAnimationFrame(loop); }
 try{ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data??{}); }catch(e){ boot({}); }
 </script>
